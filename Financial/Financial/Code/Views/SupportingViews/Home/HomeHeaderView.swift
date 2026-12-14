@@ -9,10 +9,21 @@ import SwiftUI
 
 struct HomeHeaderView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: -8) {
+                Text("Hi, Craig Clayton")
+                    .customFont(.custom(.bold, 24))
+                Text("Welcome to your favorite app.")
+                    .customFont(.custom(.demibold, 16))
+            }
+            .foregroundStyle(Color.basePrussianBlue)
+            Spacer()
+            Image(.avatar)
+        }
+        .padding(.horizontal, 20)
     }
 }
 
-#Preview {
+#Preview(traits: .fixedLayout(width: 600, height: 80)) {
     HomeHeaderView()
 }

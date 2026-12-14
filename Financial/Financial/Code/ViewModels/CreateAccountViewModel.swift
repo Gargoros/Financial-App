@@ -37,9 +37,9 @@ class CreateAccountViewModel: ObservableObject {
     var selectorLogos = ["mc-logo-selector", "visa-logo-selector", "am-logo-selector"]
     var cardLogos = ["mc-logo-selector", "visa-logo", "am-logo"]
     var accountTypes: [String] = [AccountType.debit.rawValue, AccountType.creditcard.rawValue]
-    var colors: [Color] = [.endeavourBlue, .hokiBlue, .black, .red, .pink, .purple, .gray]
+    var colors: [Color] = [.baseEndeavourBlue, .baseHokiBlue, .black, .red, .pink, .purple, .gray]
     
-    var uiColors: [UIColor] = [.endeavourBlue, .hokiBlue, .black, .red, .systemPink, .purple, .gray]
+    var uiColors: [UIColor] = [.baseEndeavourBlue, .baseHokiBlue, .black, .red, .systemPink, .purple, .gray]
     
     // Add methods after here
     
