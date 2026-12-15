@@ -87,3 +87,50 @@ struct CardLimitView: View {
         .padding(.top, 10)
     }
 }
+
+struct FormTextField: View {
+    
+    @State private var value = ""
+    var text = ""
+    
+    var body: some View {
+        VStack(alignment: .center, spacing: 10) {
+            HStack(alignment: .center, spacing: 0) {
+                Text(text.uppercased())
+                    .customFont(.custom(.bold, 14))
+                    .foregroundStyle(Color.basePrussianBlue)
+                
+                TextField(text.uppercased(), text: $value, onEditingChanged: { _ in
+                    // some text
+                }) {
+                    print("\(value)")
+                }
+                .multilineTextAlignment(.trailing)
+                .customFont(.custom(.medium, 14))
+                .padding(.trailing, value == "" ? -5 : 10)
+                
+                Button {
+                    value = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .opacity(value == "" ? 35 : 0)
+                        .offset(x: value == "" ? 0 : 5)
+                        .padding(.trailing, value == "" ? 0 : 5)
+                }
+            }
+            .padding(.horizontal, 0)
+        }
+        .frame(height: 40)
+        .padding(.top, 10)
+    }
+}
+
+#Preview {
+    VStack {
+        LastNameView()
+        FirstNameView()
+        CardLimitView()
+        FormTextField(text: "First Name")
+    }
+    
+}
