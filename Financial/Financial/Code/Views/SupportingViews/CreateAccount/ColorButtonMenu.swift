@@ -8,8 +8,38 @@
 import SwiftUI
 
 struct ColorButtonMenu: View {
+    
+    private var selectedSegment: Int = 0
+    private var selectedColor: Color = Color.baseEndeavourBlue
+    private var colors: [Color] = [
+        Color.baseEndeavourBlue,
+        Color.orange,
+        Color.black,
+        Color.red,
+        Color.green,
+        Color.purple,
+        Color.gray
+    ]
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack {
+            ForEach(0..<colors.count, id: \.self) { index in
+                Button {
+                    // action
+                } label: {
+                    ZStack {
+                        ColorView(color: colors[index])
+                        Image(.checkmarkSelector)
+                            .resizable()
+                            .renderingMode(.template)
+                            .opacity(selectedSegment == index ? 1 : 0)
+                            .frame(width: 12.0, height: 10.0)
+                            .foregroundStyle(Color.white)
+                    }
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
+        }
     }
 }
 

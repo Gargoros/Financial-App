@@ -8,11 +8,21 @@
 import SwiftUI
 
 struct ColorView: View {
+    
+    let color: Color
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack {
+            Circle()
+                .fill(color)
+                .frame(width: 24, height: 24)
+            Circle()
+                .stroke(lineWidth: 1)
+                .frame(width: 30, height: 30)
+        }
     }
 }
 
 #Preview {
-    ColorView()
+    ColorView(color: Color.black)
 }
