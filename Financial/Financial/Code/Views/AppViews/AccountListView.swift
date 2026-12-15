@@ -9,7 +9,24 @@ import SwiftUI
 
 struct AccountListView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack{
+            VStack(alignment: .leading) {
+                List {
+                    ForEach(0..<4) { account in
+                        HStack {
+                            Spacer()
+                            NavigationLink(destination: AccountHomeView()) {
+                                CardListRow()
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                            Spacer()
+                        }
+                        .padding()
+                    }
+                }
+            }
+            .navigationTitle("Accounts")
+        }
     }
 }
 
