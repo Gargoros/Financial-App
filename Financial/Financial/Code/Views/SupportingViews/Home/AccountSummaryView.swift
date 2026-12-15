@@ -11,17 +11,16 @@ struct AccountSummaryView: View {
     
     private var type = "creditcard"
     
-    init() {
-        UITableView.appearance().tableFooterView = UIView()
-        UITableView.appearance().backgroundColor = UIColor.clear
-        
-    }
+//    init() {
+//        UITableView.appearance().tableFooterView = UIView()
+//        UITableView.appearance().backgroundColor = UIColor.clear
+//        
+//    }
     
     var body: some View {
         VStack {
             if type == "creditcard" {
-//                creditCard
-                ddebitcard
+                creditCard
             } else {
                 ddebitcard
             }
@@ -117,7 +116,7 @@ private extension AccountSummaryView {
             }
             .contentMargins(.top, 0)
             .background(Color.clear)
-            .frame(height: 180)
+            .frame(height: 150)
             .listSectionSpacing(10)
             .scrollContentBackground(.hidden)
         }
