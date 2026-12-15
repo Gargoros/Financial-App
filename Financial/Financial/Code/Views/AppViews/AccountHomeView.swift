@@ -9,7 +9,21 @@ import SwiftUI
 
 struct AccountHomeView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack {
+            Color.baseLightWhite
+                .ignoresSafeArea()
+            
+            ScrollView {
+                VStack {
+                    HomeHeaderView()
+                    CardView()
+                    Divider()
+                    HomeSubmenuView()
+                    AccountSummaryView()
+                    
+                }
+            }
+        }
     }
 }
 

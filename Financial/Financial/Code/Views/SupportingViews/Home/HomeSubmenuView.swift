@@ -74,8 +74,9 @@ struct HomeSubmenuView: View {
 
             }
             .foregroundStyle(Color.basePrussianBlue)
-            .padding(10)
+            
         }
+        .padding(.horizontal, 15)
         .background(Color.baseWhite)
     }
 }
