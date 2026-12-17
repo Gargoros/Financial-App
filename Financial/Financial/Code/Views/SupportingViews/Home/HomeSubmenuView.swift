@@ -14,7 +14,7 @@ struct HomeSubmenuView: View {
                 Text("QUICK SERVICES")
                     .customFont(.custom(.bold, 20))
                     .padding(.horizontal, 2)
-                    .foregroundStyle(Color.basePrussianBlue)
+                    .foregroundStyle(Color.finPrussianBlue)
                 Spacer()
             }
             Divider()
@@ -73,11 +73,11 @@ struct HomeSubmenuView: View {
                 }
 
             }
-            .foregroundStyle(Color.basePrussianBlue)
+            .foregroundStyle(Color.finPrussianBlue)
             
         }
         .padding(.horizontal, 15)
-        .background(Color.baseWhite)
+        .background(Color.finWhite)
     }
 }
 

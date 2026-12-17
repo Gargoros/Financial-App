@@ -15,7 +15,7 @@ struct CardListRow: View {
     ]
     var cardColors = [
         Color.black,
-        Color.basePrussianBlue,
+        Color.finPrussianBlue,
         Color.orange
     ]
     var cardLogos = [
@@ -58,7 +58,7 @@ private extension CardListRow {
             }
             VStack {
                 HStack {
-                    Image(.checkmark)
+                    Image(.finCheckmark)
                     VStack(alignment: .leading, spacing: -6) {
                         Text(cardBalances[index])
                             .customFont(.custom(.bold, 20))
@@ -89,7 +89,7 @@ private extension CardListRow {
                     VStack(alignment: .leading) {
                         Text("CARD HOLDER")
                             .customFont(.custom(.bold, 11))
-                            .foregroundStyle(Color.baseRockBlue)
+                            .foregroundStyle(Color.finRockBlue)
                         Text("Craig Clayton")
                             .customFont(.custom(.black, 16))
                     }
@@ -97,14 +97,14 @@ private extension CardListRow {
                     VStack(alignment: .leading) {
                         Text("EXPIRES")
                             .customFont(.custom(.bold, 11))
-                            .foregroundStyle(Color.baseRockBlue)
+                            .foregroundStyle(Color.finRockBlue)
                         Text("08/22")
                             .customFont(.custom(.black, 16))
                     }
                     VStack(alignment: .leading) {
                         Text("CVV")
                             .customFont(.custom(.bold, 11))
-                            .foregroundStyle(Color.baseRockBlue)
+                            .foregroundStyle(Color.finRockBlue)
                         Text(cardCVVs[index])
                             .customFont(.custom(.black, 16))
                     }
@@ -112,7 +112,7 @@ private extension CardListRow {
             }
             .frame(width: 280, height: 160)
             .padding(10)
-            .foregroundStyle(Color.baseWhite)
+            .foregroundStyle(Color.finWhite)
         }
     }
 }

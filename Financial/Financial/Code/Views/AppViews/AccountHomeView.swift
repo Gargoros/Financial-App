@@ -10,7 +10,7 @@ import SwiftUI
 struct AccountHomeView: View {
     var body: some View {
         ZStack {
-            Color.baseLightWhite
+            Color.finLightGray
                 .ignoresSafeArea()
             
             ScrollView {

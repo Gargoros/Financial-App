@@ -10,9 +10,9 @@ import SwiftUI
 struct ColorButtonMenu: View {
     
     private var selectedSegment: Int = 0
-    private var selectedColor: Color = Color.baseEndeavourBlue
+    private var selectedColor: Color = Color.finEndeavourBlue
     private var colors: [Color] = [
-        Color.baseEndeavourBlue,
+        Color.finEndeavourBlue,
         Color.orange,
         Color.black,
         Color.red,

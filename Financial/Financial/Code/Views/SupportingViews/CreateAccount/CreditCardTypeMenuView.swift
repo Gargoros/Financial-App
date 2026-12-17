@@ -20,7 +20,7 @@ struct CreditCardTypeMenuView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("SELECT A CARD TYPE")
                     .customFont(.custom(.bold, 18))
-                    .foregroundStyle(Color.basePrussianBlue)
+                    .foregroundStyle(Color.finPrussianBlue)
                     .padding(.leading, 10)
                 Divider()
             }

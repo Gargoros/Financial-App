@@ -27,7 +27,7 @@ class CreateAccountViewModel: ObservableObject {
     @Published var selectedAccountType = 0
     @Published var selectedCardType = 0
     @Published var selectedCardColorType = 0
-    @Published var selectedCardColor: UIColor = .endeavourBlue
+    @Published var selectedCardColor: UIColor = .finEndeavourBlue
     @Published var displayExpDate = ""
     @Published var ccNumber = ""
     @Published var cvv = ""
@@ -37,9 +37,9 @@ class CreateAccountViewModel: ObservableObject {
     var selectorLogos = ["mc-logo-selector", "visa-logo-selector", "am-logo-selector"]
     var cardLogos = ["mc-logo-selector", "visa-logo", "am-logo"]
     var accountTypes: [String] = [AccountType.debit.rawValue, AccountType.creditcard.rawValue]
-    var colors: [Color] = [.baseEndeavourBlue, .baseHokiBlue, .black, .red, .pink, .purple, .gray]
+    var colors: [Color] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .pink, .purple, .gray]
     
-    var uiColors: [UIColor] = [.baseEndeavourBlue, .baseHokiBlue, .black, .red, .systemPink, .purple, .gray]
+    var uiColors: [UIColor] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .systemPink, .purple, .gray]
     
     // Add methods after here
     

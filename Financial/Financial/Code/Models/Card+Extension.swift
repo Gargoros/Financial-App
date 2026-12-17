@@ -6,3 +6,11 @@
 //
 
 import Foundation
+
+extension Card {
+    public var cardExpDate: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MM/yy"
+        return formatter.string(from: expirationDate ?? Date())
+    }
+}

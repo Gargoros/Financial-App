@@ -37,7 +37,7 @@ private extension AccountSummaryView {
                     HStack {
                         Text("ACCOUNT")
                             .customFont(.custom(.bold, 20))
-                            .foregroundStyle(Color.basePrussianBlue)
+                            .foregroundStyle(Color.finPrussianBlue)
                         Spacer()
                         Text("**** **** **** 2864")
                             .customFont(.custom(.medium, 15))
@@ -52,7 +52,7 @@ private extension AccountSummaryView {
                             .foregroundStyle(Color.gray)
                         Text("$999,999")
                             .customFont(.custom(.bold, 20))
-                            .foregroundStyle(Color.basePrussianBlue)
+                            .foregroundStyle(Color.finPrussianBlue)
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 0) {
@@ -61,18 +61,18 @@ private extension AccountSummaryView {
                             .foregroundStyle(Color.gray)
                         Text("$999,999")
                             .customFont(.custom(.bold, 20))
-                            .foregroundStyle(Color.basePrussianBlue)
+                            .foregroundStyle(Color.finPrussianBlue)
                     }
                 }
                 .padding(.top, 10)
                 ZStack(alignment: .leading) {
                     Rectangle()
-                        .fill(Color.baseMediumGray)
+                        .fill(Color.finMediumGray)
                         .cornerRadius(4.5)
                         .frame(minWidth: 0, maxWidth: .infinity)
                         .frame(height: 10)
                     Rectangle()
-                        .fill(Color.basePrussianBlue)
+                        .fill(Color.finPrussianBlue)
                         .cornerRadius(4.5)
                         .frame(width: 120, height: 10)
                 }
@@ -86,33 +86,33 @@ private extension AccountSummaryView {
                 HStack {
                     Text("Last Bill Amount")
                         .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.basePrussianBlue)
+                        .foregroundStyle(Color.finPrussianBlue)
                     Spacer()
                     Text("$ 2300")
                         .customFont(.custom(.medium, 14))
                         .foregroundStyle(Color.gray)
                 }
-                .listRowBackground(Color.baseWhite)
+                .listRowBackground(Color.finWhite)
                 HStack {
                     Text("Payment Due Date")
                         .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.basePrussianBlue)
+                        .foregroundStyle(Color.finPrussianBlue)
                     Spacer()
                     Text("Fed 28, 2020")
                         .customFont(.custom(.medium, 14))
                         .foregroundStyle(Color.gray)
                 }
-                .listRowBackground(Color.baseWhite)
+                .listRowBackground(Color.finWhite)
                 HStack {
                     Text("Min. Amount Due Date")
                         .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.basePrussianBlue)
+                        .foregroundStyle(Color.finPrussianBlue)
                     Spacer()
                     Text("$ 130")
                         .customFont(.custom(.medium, 14))
                         .foregroundStyle(Color.gray)
                 }
-                .listRowBackground(Color.baseWhite)
+                .listRowBackground(Color.finWhite)
             }
             .contentMargins(.top, 0)
             .background(Color.clear)
@@ -121,7 +121,7 @@ private extension AccountSummaryView {
             .scrollContentBackground(.hidden)
         }
         .padding(.top, 10)
-        .background(Color.baseWhite)
+        .background(Color.finWhite)
     }
     var ddebitcard: some View {
         VStack {
@@ -130,7 +130,7 @@ private extension AccountSummaryView {
                     Text("TRANSACTIONS")
                         .customFont(.custom(.bold, 20))
                         .padding(.bottom, 2)
-                        .foregroundStyle(Color.basePrussianBlue)
+                        .foregroundStyle(Color.finPrussianBlue)
                     Spacer()
                 }
                 Divider()

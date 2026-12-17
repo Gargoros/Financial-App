@@ -11,11 +11,13 @@ import SwiftUI
 struct FinancialApp: App {
     
     @StateObject private var model = CreateAccountViewModel()
+    let manager = CoreDataManager.share
     
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(model)
+                .environment(\.managedObjectContext, manager.context)
         }
     }
 }

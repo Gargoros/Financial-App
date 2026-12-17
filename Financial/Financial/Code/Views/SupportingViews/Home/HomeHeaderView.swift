@@ -16,7 +16,7 @@ struct HomeHeaderView: View {
                 Text("Welcome to your favorite app.")
                     .customFont(.custom(.demibold, 16))
             }
-            .foregroundStyle(Color.basePrussianBlue)
+            .foregroundStyle(Color.finPrussianBlue)
             Spacer()
             Image(.avatar)
         }

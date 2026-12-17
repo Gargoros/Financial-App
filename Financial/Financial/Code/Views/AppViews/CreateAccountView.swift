@@ -10,7 +10,7 @@ import SwiftUI
 struct CreateAccountView: View {
     var body: some View {
         ZStack {
-            Color.baseWhite
+            Color.finWhite
                 .ignoresSafeArea()
             VStack {
                 header
@@ -26,11 +26,11 @@ private extension CreateAccountView {
     var header: some View {
         VStack(spacing: -8) {
             Text("CREATE AN ACCOUNT")
-                .foregroundStyle(Color.basePrussianBlue)
+                .foregroundStyle(Color.finPrussianBlue)
                 .customFont(.custom(.bold, 24))
             
             Text("Add a new account")
-                .foregroundStyle(Color.baseDustyGray)
+                .foregroundStyle(Color.finDustyGray)
                 .customFont(.custom(.demibold, 16))
         }
         .padding(.bottom, 20)
@@ -43,12 +43,12 @@ private extension CreateAccountView {
                 Text("CREATE ACCOUNT")
                     .customFont(.custom(.bold, 22))
                     .frame(width: 294, height: 34)
-                    .background(Color.basePrussianBlue)
+                    .background(Color.finPrussianBlue)
                     .cornerRadius(4)
                     .foregroundStyle(Color.white)
                 RoundedRectangle(cornerRadius: 6)
                     .stroke(lineWidth: 2)
-                    .foregroundStyle(Color.basePrussianBlue)
+                    .foregroundStyle(Color.finPrussianBlue)
                     .frame(width: 300, height: 40)
             }
         }
@@ -60,7 +60,7 @@ private extension CreateAccountView {
             VStack(alignment: .leading, spacing: 3) {
                 Text("SELECT AN ACCOUNT TYPE")
                     .customFont(.custom(.bold, 18))
-                    .foregroundStyle(Color.basePrussianBlue)
+                    .foregroundStyle(Color.finPrussianBlue)
                     .padding(.leading, 10)
                 Divider()
             }

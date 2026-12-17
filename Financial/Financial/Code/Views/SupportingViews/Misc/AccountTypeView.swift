@@ -17,7 +17,7 @@ struct AccountTypeView: View {
                     HStack {
                         ZStack {
                             Circle()
-                                .fill(Color.basePrussianBlue)
+                                .fill(Color.finPrussianBlue)
                                 .frame(width: 18, height: 18)
                             Image(.checkmarkSelector)
                                 .resizable()
@@ -27,7 +27,7 @@ struct AccountTypeView: View {
                         }
                         Text("Account Types")
                             .customFont(.custom(.medium, 14))
-                            .foregroundStyle(Color.baseDustyGray)
+                            .foregroundStyle(Color.finDustyGray)
                     }
                 }
                 .buttonStyle(PlainButtonStyle())

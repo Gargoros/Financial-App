@@ -15,7 +15,7 @@ struct LastNameView: View {
             HStack(alignment: .center, spacing: 0) {
                 Text("LAST NAME")
                     .customFont(.custom(.bold, 14))
-                    .foregroundColor(.basePrussianBlue)
+                    .foregroundColor(.finPrussianBlue)
                 
                 TextField("Last Name", text: self.$lastName)
                     .multilineTextAlignment(.trailing)
@@ -37,7 +37,7 @@ struct FirstNameView: View {
             HStack(alignment: .center, spacing: 0) {
                 Text("FIRST NAME")
                     .customFont(.custom(.bold, 14))
-                    .foregroundColor(.basePrussianBlue)
+                    .foregroundColor(.finPrussianBlue)
                 
                 TextField("First Name", text: $firstName)
                     .multilineTextAlignment(.trailing)
@@ -60,7 +60,7 @@ struct CardLimitView: View {
                 
                 Text("CREDIT LIMIT")
                     .customFont(.custom(.bold, 14))
-                    .foregroundColor(.basePrussianBlue)
+                    .foregroundColor(.finPrussianBlue)
                 
                 TextField("Credit Limit", text: $limit, onEditingChanged: { _ in
                     
@@ -98,7 +98,7 @@ struct FormTextField: View {
             HStack(alignment: .center, spacing: 0) {
                 Text(text.uppercased())
                     .customFont(.custom(.bold, 14))
-                    .foregroundStyle(Color.basePrussianBlue)
+                    .foregroundStyle(Color.finPrussianBlue)
                 
                 TextField(text.uppercased(), text: $value, onEditingChanged: { _ in
                     // some text

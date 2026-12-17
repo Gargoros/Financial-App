@@ -21,7 +21,7 @@ struct CardView: View {
             }
             VStack {
                 HStack {
-                    Image(.checkmark)
+                    Image(.finCheckmark)
                     VStack(alignment: .leading, spacing: -6) {
                         Text("$99,999")
                             .customFont(.custom(.bold, 20))
@@ -52,7 +52,7 @@ struct CardView: View {
                     VStack(alignment: .leading) {
                         Text("CARD HOLDER")
                             .customFont(.custom(.bold, 11))
-                            .foregroundStyle(Color.baseRockBlue)
+                            .foregroundStyle(Color.finRockBlue)
                         Text("Craig Clayton")
                             .customFont(.custom(.black, 16))
                     }
@@ -60,14 +60,14 @@ struct CardView: View {
                     VStack(alignment: .leading) {
                         Text("EXPIRES")
                             .customFont(.custom(.bold, 11))
-                            .foregroundStyle(Color.baseRockBlue)
+                            .foregroundStyle(Color.finRockBlue)
                         Text("08/22")
                             .customFont(.custom(.black, 16))
                     }
                     VStack(alignment: .leading) {
                         Text("CVV")
                             .customFont(.custom(.bold, 11))
-                            .foregroundStyle(Color.baseRockBlue)
+                            .foregroundStyle(Color.finRockBlue)
                         Text("999")
                             .customFont(.custom(.black, 16))
                     }
@@ -75,7 +75,7 @@ struct CardView: View {
             }
             .frame(width: 280, height: 160)
             .padding(10)
-            .foregroundStyle(Color.baseWhite)
+            .foregroundStyle(Color.finWhite)
         }
     }
 }

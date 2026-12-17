@@ -16,20 +16,20 @@ struct TransactionItemView: View {
                 VStack(alignment: .leading) {
                     Text("Payment")
                         .customFont(.custom(.bold, 20))
-                        .foregroundStyle(Color.basePrussianBlue)
+                        .foregroundStyle(Color.finPrussianBlue)
                     Text("Payment from Andre")
                         .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.hokiBlue)
+                        .foregroundStyle(Color.finHokiBlue)
                 }
                 .padding(.leading, 20)
                 Spacer()
                 VStack(alignment: .trailing) {
                     Text("-$50.68")
                         .customFont(.custom(.bold, 20))
-                        .foregroundStyle(Color.baseGreen)
+                        .foregroundStyle(Color.finJungleGreen)
                     Text("Aug 26")
                         .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.hokiBlue)
+                        .foregroundStyle(Color.finHokiBlue)
                 }
             }
             .padding(.horizontal, 15)
