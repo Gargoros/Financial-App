@@ -28,9 +28,11 @@ struct CreditCardTypeMenuView: View {
                     Button {
                         model.selectedCardType = index
                     } label: {
-                        VStack {
+                        VStack(spacing: 10) {
                             Image(logo)
-                            Image(.checkmarkOutlineSelector)
+                            Image(systemName: "creditcard.fill")
+                                
+                                .foregroundStyle(.finJungleGreen)
                                 .opacity(isSelected ? 1.0 : 0.0)
                         }
                     }

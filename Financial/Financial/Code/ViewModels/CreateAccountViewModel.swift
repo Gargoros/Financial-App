@@ -32,16 +32,37 @@ class CreateAccountViewModel: ObservableObject {
     @Published var ccNumber = ""
     @Published var cvv = ""
     @Published var expDate = Date()
+    @Published var creditLimit: Float = 0.0
     
-    var creditLimit: Float = 0.0
     var selectorLogos = ["mc-logo-selector", "visa-logo-selector", "am-logo-selector"]
     var cardLogos = ["mc-logo-selector", "visa-logo", "am-logo"]
     var accountTypes: [String] = [AccountType.debit.rawValue, AccountType.creditcard.rawValue]
     var colors: [Color] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .pink, .purple, .gray]
     var uiColors: [UIColor] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .systemPink, .purple, .gray]
-    
     var isCreditCard: Bool {
         accountTypes[selectedAccountType] == AccountType.creditcard.rawValue
+    }
+    var displayBalance: String {
+        let balanceFormatter = NumberFormatter()
+        balanceFormatter.usesGroupingSeparator = true
+        balanceFormatter.numberStyle = .currency
+        balanceFormatter.locale = Locale.current
+        balanceFormatter.maximumFractionDigits = 0
+        let balance = isCreditCard ? creditLimit : 0
+        return balanceFormatter.string(from: NSNumber(value: balance)) ?? "0"
+    }
+    var maskedCardNumber: String {
+        guard ccNumber.count >= 4 else { return "**** **** **** ****" }
+        let lastFour = ccNumber.suffix(4)
+        return "**** **** **** \(lastFour)"
+    }
+    var isFormValid: Bool {
+        guard !firstName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        guard !lastName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        if isCreditCard {
+            return creditLimit > 0
+        }
+        return true
     }
     
     func createAccount() {
@@ -186,6 +207,21 @@ extension CreateAccountViewModel {
 
         return now
     }
+    func unformatCreditLimit() {
+        guard creditLimit > 0 else {
+            limit = ""
+            return
+        }
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = false
+        formatter.maximumFractionDigits = 2
+        limit = formatter.string(from: NSNumber(value: creditLimit)) ?? ""
+    }
+    func clearCreditLimit() {
+        limit = ""
+        creditLimit = 0
+    }
     func clear() {
         firstName = ""
         lastName = ""
@@ -194,10 +230,13 @@ extension CreateAccountViewModel {
         selectedCardType = 0
         selectedCardColorType = 0
         selectedCardColor = uiColors[selectedCardColorType]
+        clearCreditLimit()
     }
-    
     func formatCreditLimit() {
-
+        guard !limit.isEmpty else {
+            clearCreditLimit()
+            return
+        }
         let currencyFormatter = NumberFormatter()
         let acceptableNumbers: String = "0987654321"
         currencyFormatter.usesGroupingSeparator = true

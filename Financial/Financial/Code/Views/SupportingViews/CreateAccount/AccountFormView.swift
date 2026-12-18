@@ -27,6 +27,8 @@ struct AccountFormView: View {
         }
         .listStyle(GroupedListStyle())
         .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .frame(height: model.isCreditCard ? 170 : 120)
         .background(Color.finWhite)
         .contentMargins(.vertical, 0, for: .scrollContent)
         

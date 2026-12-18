@@ -8,36 +8,36 @@
 import SwiftUI
 
 struct CardView: View {
+    
+    @EnvironmentObject var model: CreateAccountViewModel
+    
     var body: some View {
         ZStack {
             HStack(spacing: -116) {
                 Image(.leftCard)
                     .renderingMode(.template)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(Color(uiColor: model.selectedCardColor))
                 Image(.rightCard)
                     .renderingMode(.template)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(Color(uiColor: model.selectedCardColor))
                     .opacity(0.94)
             }
             VStack {
                 HStack {
                     Image(.finCheckmark)
                     VStack(alignment: .leading, spacing: -6) {
-                        Text("$99,999")
+                        Text(model.displayBalance)
                             .customFont(.custom(.bold, 20))
-                        Text("Avaliable Balance")
+                        Text(model.isCreditCard ? "Credit Limit" : "Available Balance")
                             .customFont(.custom(.ultralight, 10))
                     }
                     Spacer()
-                    Image(.visaLogo)
+                    Image(model.cardLogos[model.selectedCardType])
                 }
                 .padding(.horizontal, 20)
                 HStack{
                     HStack{
-                        Text("****")
-                        Text("****")
-                        Text("****")
-                        Text("9999")
+                        Text(model.maskedCardNumber)
                             .customFont(.custom(.black, 20))
                     }
                     .customFont(.custom(.black, 17))
@@ -53,7 +53,7 @@ struct CardView: View {
                         Text("CARD HOLDER")
                             .customFont(.custom(.bold, 11))
                             .foregroundStyle(Color.finRockBlue)
-                        Text("Craig Clayton")
+                        Text("\(model.firstName) \(model.lastName)")
                             .customFont(.custom(.black, 16))
                     }
                     Spacer()
@@ -61,14 +61,14 @@ struct CardView: View {
                         Text("EXPIRES")
                             .customFont(.custom(.bold, 11))
                             .foregroundStyle(Color.finRockBlue)
-                        Text("08/22")
+                        Text(model.displayExpDate)
                             .customFont(.custom(.black, 16))
                     }
                     VStack(alignment: .leading) {
                         Text("CVV")
                             .customFont(.custom(.bold, 11))
                             .foregroundStyle(Color.finRockBlue)
-                        Text("999")
+                        Text(model.cvv)
                             .customFont(.custom(.black, 16))
                     }
                 }
@@ -82,4 +82,5 @@ struct CardView: View {
 
 #Preview(traits: .fixedLayout(width: 300, height: 180)) {
     CardView()
+        .environmentObject(CreateAccountViewModel())
 }

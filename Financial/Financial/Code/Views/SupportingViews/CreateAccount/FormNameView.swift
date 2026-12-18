@@ -55,6 +55,7 @@ struct LastNameView: View {
 
 struct CardLimitView: View {
     @EnvironmentObject var model: CreateAccountViewModel
+    @FocusState private var isFocused: Bool
     
     var body: some View {
         VStack(alignment: .center, spacing: 10) {
@@ -64,16 +65,32 @@ struct CardLimitView: View {
                     .customFont(.custom(.bold, 14))
                     .foregroundColor(.finPrussianBlue)
                 
-                TextField("Credit Limit", text: $model.limit, onEditingChanged: { _ in
-                    
-                }, onCommit: {
-                    
-                }).multilineTextAlignment(.trailing)
+                TextField("Credit Limit", text: $model.limit)
+                    .multilineTextAlignment(.trailing)
                     .customFont(.custom(.medium, 14))
                     .padding(.trailing, model.limit.isEmpty ? -5 : 10)
+                    .keyboardType(.numberPad)
+                    .focused($isFocused)
+                    .onChange(of: isFocused) { _, newValue in
+                        if newValue { model.unformatCreditLimit() }
+                        else { model.formatCreditLimit() }
+                    }
+                    .onChange(of: model.limit, { _, newValue in
+                        if isFocused {
+                            model.creditLimit = Float(newValue) ?? 0
+                        }
+                    })
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Done") {
+                                isFocused = false
+                            }
+                        }
+                    }
                 
                 Button(action: {
-                    model.limit = ""
+                    model.clearCreditLimit()
                 }) {
                     Image(systemName: "xmark.circle.fill")
                         .opacity(model.limit.isEmpty ? 0 : 1)

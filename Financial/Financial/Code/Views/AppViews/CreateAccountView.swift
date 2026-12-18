@@ -23,7 +23,7 @@ struct CreateAccountView: View {
                 }
             }
         }
-        .environmentObject(CreateAccountViewModel())
+//        .environmentObject(CreateAccountViewModel())
         .onAppear {
             model.initAccount()
         }
@@ -97,6 +97,9 @@ private extension CreateAccountView {
             }
             .padding(.top, 10)
             createAccountBtn
+                .disabled(!model.isFormValid)
+                .opacity(model.isFormValid ? 1.0 : 0.5)
+                .animation(.easeInOut(duration: 0.3), value: model.isFormValid)
         }
         
     }
