@@ -7,30 +7,8 @@
 
 import SwiftUI
 
-struct LastNameView: View {
-    @State var lastName = "Last Name"
-    
-    var body: some View {
-        VStack(alignment: .center, spacing: 10) {
-            HStack(alignment: .center, spacing: 0) {
-                Text("LAST NAME")
-                    .customFont(.custom(.bold, 14))
-                    .foregroundColor(.finPrussianBlue)
-                
-                TextField("Last Name", text: self.$lastName)
-                    .multilineTextAlignment(.trailing)
-                    .customFont(.custom(.medium, 14))
-                    .padding(.trailing, 10)
-            }
-            .padding(.horizontal, 0)
-        }
-        .frame(height: 40)
-        .padding(.top, 10)
-    }
-}
-
 struct FirstNameView: View {
-    @State var firstName = "First Name"
+    @EnvironmentObject var model: CreateAccountViewModel
     
     var body: some View {
         VStack(alignment: .center, spacing: 10) {
@@ -39,20 +17,44 @@ struct FirstNameView: View {
                     .customFont(.custom(.bold, 14))
                     .foregroundColor(.finPrussianBlue)
                 
-                TextField("First Name", text: $firstName)
+                TextField("First Name", text: $model.firstName)
                     .multilineTextAlignment(.trailing)
                     .customFont(.custom(.medium, 14))
                     .padding(.trailing, 10)
             }
-            .padding(.horizontal, 0)
+            .padding(.horizontal, 10)
         }
         .frame(height: 40)
         .padding(.top, 10)
     }
 }
 
+struct LastNameView: View {
+    @EnvironmentObject var model: CreateAccountViewModel
+    
+    var body: some View {
+        VStack(alignment: .center, spacing: 10) {
+            HStack(alignment: .center, spacing: 0) {
+                Text("LAST NAME")
+                    .customFont(.custom(.bold, 14))
+                    .foregroundColor(.finPrussianBlue)
+                
+                TextField("Last Name", text: $model.lastName)
+                    .multilineTextAlignment(.trailing)
+                    .customFont(.custom(.medium, 14))
+                    .padding(.trailing, 10)
+            }
+            .padding(.horizontal, 10)
+        }
+        .frame(height: 40)
+        .padding(.top, 10)
+    }
+}
+
+
+
 struct CardLimitView: View {
-    @State var limit = "Credit Limit"
+    @EnvironmentObject var model: CreateAccountViewModel
     
     var body: some View {
         VStack(alignment: .center, spacing: 10) {
@@ -62,24 +64,24 @@ struct CardLimitView: View {
                     .customFont(.custom(.bold, 14))
                     .foregroundColor(.finPrussianBlue)
                 
-                TextField("Credit Limit", text: $limit, onEditingChanged: { _ in
+                TextField("Credit Limit", text: $model.limit, onEditingChanged: { _ in
                     
                 }, onCommit: {
                     
                 }).multilineTextAlignment(.trailing)
                     .customFont(.custom(.medium, 14))
-                    .padding(.trailing, limit == "" ? -5 : 10)
+                    .padding(.trailing, model.limit.isEmpty ? -5 : 10)
                 
                 Button(action: {
-                    limit = ""
+                    model.limit = ""
                 }) {
                     Image(systemName: "xmark.circle.fill")
-                        .opacity(limit == "" ? 0 : 1)
-                        .offset(x: limit == "" ? 35 : 0)
-                        .padding(.trailing, limit == "" ? 0 : 5)
+                        .opacity(model.limit.isEmpty ? 0 : 1)
+                        .offset(x: model.limit.isEmpty ? 35 : 0)
+                        .padding(.trailing, model.limit.isEmpty ? 0 : 5)
                 }
             }
-            .padding(.horizontal, 0)
+            .padding(.horizontal, 10)
             
             Divider()
         }
@@ -88,49 +90,13 @@ struct CardLimitView: View {
     }
 }
 
-struct FormTextField: View {
-    
-    @State private var value = ""
-    var text = ""
-    
-    var body: some View {
-        VStack(alignment: .center, spacing: 10) {
-            HStack(alignment: .center, spacing: 0) {
-                Text(text.uppercased())
-                    .customFont(.custom(.bold, 14))
-                    .foregroundStyle(Color.finPrussianBlue)
-                
-                TextField(text.uppercased(), text: $value, onEditingChanged: { _ in
-                    // some text
-                }) {
-                    print("\(value)")
-                }
-                .multilineTextAlignment(.trailing)
-                .customFont(.custom(.medium, 14))
-                .padding(.trailing, value == "" ? -5 : 10)
-                
-                Button {
-                    value = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .opacity(value == "" ? 35 : 0)
-                        .offset(x: value == "" ? 0 : 5)
-                        .padding(.trailing, value == "" ? 0 : 5)
-                }
-            }
-            .padding(.horizontal, 0)
-        }
-        .frame(height: 40)
-        .padding(.top, 10)
-    }
-}
 
 #Preview {
     VStack {
         LastNameView()
         FirstNameView()
         CardLimitView()
-        FormTextField(text: "First Name")
     }
+    .environmentObject(CreateAccountViewModel())
     
 }

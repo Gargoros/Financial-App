@@ -8,24 +8,28 @@
 import SwiftUI
 
 struct AccountTypeView: View {
+    
+    @EnvironmentObject var model: CreateAccountViewModel
+    
     var body: some View {
         HStack(spacing: 15) {
-            ForEach(0..<2) { index in
+            ForEach(model.accountTypes.indices, id: \.self) { index in
+                let isSelected = model.selectedAccountType == index
                 Button {
-                    // action
+                    model.selectedAccountType = index
                 } label: {
                     HStack {
                         ZStack {
                             Circle()
-                                .fill(Color.finPrussianBlue)
+                                .fill(isSelected ? Color.finPrussianBlue : Color.finDustyGray)
                                 .frame(width: 18, height: 18)
                             Image(.checkmarkSelector)
                                 .resizable()
                                 .renderingMode(.template)
                                 .frame(width: 10, height: 8)
-                                .foregroundStyle(Color.white)
+                                .foregroundStyle(isSelected ? Color.white : Color.clear)
                         }
-                        Text("Account Types")
+                        Text(model.accountTypes[index])
                             .customFont(.custom(.medium, 14))
                             .foregroundStyle(Color.finDustyGray)
                     }
@@ -39,4 +43,5 @@ struct AccountTypeView: View {
 
 #Preview {
     AccountTypeView()
+        .environmentObject(CreateAccountViewModel())
 }

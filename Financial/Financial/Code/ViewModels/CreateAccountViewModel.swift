@@ -41,6 +41,10 @@ class CreateAccountViewModel: ObservableObject {
     
     var uiColors: [UIColor] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .systemPink, .purple, .gray]
     
+    var isCreditCard: Bool {
+        accountTypes[selectedAccountType] == AccountType.creditcard.rawValue
+    }
+    
     func createAccount() {
         let currentAccount = Account(context: CoreDataManager.shared.context)
         CoreDataManager.shared.context.perform {
@@ -54,7 +58,7 @@ class CreateAccountViewModel: ObservableObject {
             currentCard.color = self.selectedCardColor.hexString
             currentCard.logo = self.cardLogos[self.selectedCardType]
             
-            if self.accountTypes[self.selectedAccountType] == AccountType.creditcard.rawValue {
+            if self.isCreditCard {
                 currentAccount.balance = self.creditLimit
             } else {
                 currentAccount.balance = Float(self.createRandomBalance())

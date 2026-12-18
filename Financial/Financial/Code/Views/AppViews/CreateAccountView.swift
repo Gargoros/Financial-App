@@ -23,6 +23,7 @@ struct CreateAccountView: View {
                 }
             }
         }
+        .environmentObject(CreateAccountViewModel())
         .onAppear {
             model.initAccount()
         }
@@ -84,24 +85,24 @@ private extension CreateAccountView {
         }
     }
     var main: some View {
-        ScrollView {
+        VStack {
+            accountSelector
+            AccountFormView()
             VStack {
-                accountSelector
-                AccountFormView()
-                VStack {
-                    CreditCardTypeMenuView()
-                    CardView()
-                        .padding(.vertical, 20)
-                    ColorButtonMenu()
-                    Spacer()
-                }
-                .padding(.top, 0)
+                CreditCardTypeMenuView()
+                CardView()
+                    .padding(.vertical, 20)
+                ColorButtonMenu()
+                Spacer()
             }
+            .padding(.top, 10)
             createAccountBtn
         }
+        
     }
 }
 
 #Preview {
     CreateAccountView()
+        .environmentObject(CreateAccountViewModel())
 }

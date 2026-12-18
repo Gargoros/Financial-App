@@ -9,18 +9,18 @@ import SwiftUI
 
 struct AccountFormView: View {
     
-    private let type = "creditcard"
-    
-    init() {
-    }
-    
+    @EnvironmentObject var model: CreateAccountViewModel
+        
     var body: some View {
         List {
             Section {
                 FirstNameView()
                 LastNameView()
-                CardLimitView()
+                if model.isCreditCard {
+                    CardLimitView()
+                }
             }
+            .padding(.horizontal)
             .listRowSeparator(.hidden)
             .listRowBackground(Color.finWhite)
             .listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
@@ -29,13 +29,12 @@ struct AccountFormView: View {
         .scrollContentBackground(.hidden)
         .background(Color.finWhite)
         .contentMargins(.vertical, 0, for: .scrollContent)
+        
     }
 }
 
-extension AccountFormView {
-    
-}
 
 #Preview {
     AccountFormView()
+        .environmentObject(CreateAccountViewModel())
 }
