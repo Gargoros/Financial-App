@@ -19,7 +19,7 @@ struct AccountHomeView: View {
             ScrollView {
                 VStack {
                     HomeHeaderView(account: _account)
-                    CardListRow()
+                    CardView(account: account)
                     Divider()
                     HomeSubmenuView()
                     AccountSummaryView()

@@ -23,7 +23,6 @@ struct CreateAccountView: View {
                 }
             }
         }
-//        .environmentObject(CreateAccountViewModel())
         .onAppear {
             model.initAccount()
         }
@@ -90,8 +89,17 @@ private extension CreateAccountView {
             AccountFormView()
             VStack {
                 CreditCardTypeMenuView()
-                CardView()
-                    .padding(.vertical, 20)
+                CardView(
+                    color: Color(uiColor: model.selectedCardColor),
+                    balance: model.displayBalance,
+                    balanceTitle: model.isCreditCard ? "Credit Limit" : "Available Balance",
+                    logo: model.cardLogos[model.selectedCardType],
+                    cardNumber: model.maskedCardNumber,
+                    cardHolder: "\(model.firstName) \(model.lastName)",
+                    expirationDate: model.displayExpDate,
+                    cvv: model.cvv
+                )
+                .padding(.vertical, 20)
                 ColorButtonMenu()
                 Spacer()
             }

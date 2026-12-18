@@ -27,7 +27,7 @@ extension Account {
     }
     static var accountFetchRequest: NSFetchRequest<Account> {
         let request: NSFetchRequest<Account> = Account.fetchRequest()
-        request.sortDescriptors = [NSSortDescriptor(key: "dataCreated", ascending: true)]
+        request.sortDescriptors = [NSSortDescriptor(key: "dateCreated", ascending: true)]
         return request
     }
 }

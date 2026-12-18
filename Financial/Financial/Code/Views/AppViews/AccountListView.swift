@@ -6,17 +6,25 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct AccountListView: View {
+    
+    @FetchRequest(fetchRequest: Account.accountFetchRequest)
+    private var accounts: FetchedResults<Account>
+    
     var body: some View {
         NavigationStack{
             VStack(alignment: .leading) {
                 List {
-                    ForEach(0..<4) { account in
+                    ForEach(accounts) { account in
                         HStack {
                             Spacer()
-                            NavigationLink(destination: AccountHomeView()) {
-                                CardListRow()
+                            NavigationLink {
+                                AccountHomeView()
+                                    .environmentObject(account)
+                            } label: {
+                                CardView(account: account)
                             }
                             .buttonStyle(PlainButtonStyle())
                             Spacer()
