@@ -11,7 +11,7 @@ import Combine
 
 class CoreDataManager: ObservableObject {
     
-    static var share = CoreDataManager()
+    static var shared = CoreDataManager()
     
     private init() {
         persistentContainer.viewContext.automaticallyMergesChangesFromParent = true

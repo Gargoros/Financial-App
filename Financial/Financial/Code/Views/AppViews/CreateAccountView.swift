@@ -8,6 +8,10 @@
 import SwiftUI
 
 struct CreateAccountView: View {
+    
+    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var model: CreateAccountViewModel
+    
     var body: some View {
         ZStack {
             Color.finWhite
@@ -19,6 +23,12 @@ struct CreateAccountView: View {
                 }
             }
         }
+        .onAppear {
+            model.initAccount()
+        }
+    }
+    func onCreateTapped() {
+        model.createAccount()
     }
 }
 
@@ -37,7 +47,8 @@ private extension CreateAccountView {
     }
     var createAccountBtn: some View {
         Button {
-            // action
+            onCreateTapped()
+            dismiss()
         } label: {
             ZStack {
                 Text("CREATE ACCOUNT")

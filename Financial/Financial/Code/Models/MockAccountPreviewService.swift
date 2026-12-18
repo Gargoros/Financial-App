@@ -6,3 +6,54 @@
 //
 
 import Foundation
+import CoreData
+
+struct MockAccountPreviewService {
+    
+    static let moc = CoreDataManager.shared.context
+    
+    // Checking Account
+    static var checkingAccount: Account = {
+        let account = Account(context: moc)
+        account.acctNumber = "12769"
+        account.balance = 94523.00
+        account.firstName = "Tod"
+        account.lastName = "Goward"
+        account.type = "Checking"
+        account.card = visaCard
+        return account
+    }()
+    // Credit Account
+    static var creditAccount: Account = {
+        let account = Account(context: moc)
+        account.acctNumber = "34107"
+        account.balance = 14433.00
+        account.firstName = "Tod"
+        account.lastName = "Goward"
+        account.type = "Credit Card"
+        account.card = amexCard
+        return account
+    }()
+    // Visa Card
+    static let visaCard: Card = {
+        let card = Card(context: moc)
+        card.color = "#000000"
+        card.cvv = "913"
+        card.dateCreated = Date()
+        card.expirationDate = Date()
+        card.logo = "visa-logo"
+        
+        return card
+    }()
+    // AMEX Card
+    static let amexCard: Card = {
+        let card = Card(context: moc)
+        card.color = "#000000"
+        card.cvv = "324"
+        card.dateCreated = Date()
+        card.expirationDate = Date()
+        card.logo = "amex-logo"
+        
+        return card
+    }()
+}

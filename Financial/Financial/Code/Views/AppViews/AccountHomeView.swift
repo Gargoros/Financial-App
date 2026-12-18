@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct AccountHomeView: View {
+    
+    @EnvironmentObject var account: Account
+    
     var body: some View {
         ZStack {
             Color.finLightGray
@@ -15,8 +18,8 @@ struct AccountHomeView: View {
             
             ScrollView {
                 VStack {
-                    HomeHeaderView()
-                    CardView()
+                    HomeHeaderView(account: _account)
+                    CardListRow()
                     Divider()
                     HomeSubmenuView()
                     AccountSummaryView()
@@ -29,4 +32,6 @@ struct AccountHomeView: View {
 
 #Preview {
     AccountHomeView()
+        .environmentObject(MockAccountPreviewService.creditAccount)
+
 }

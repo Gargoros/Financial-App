@@ -11,7 +11,7 @@ import SwiftUI
 struct FinancialApp: App {
     
     @StateObject private var model = CreateAccountViewModel()
-    let manager = CoreDataManager.share
+    let manager = CoreDataManager.shared
     
     var body: some Scene {
         WindowGroup {
