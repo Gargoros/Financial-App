@@ -38,7 +38,6 @@ class CreateAccountViewModel: ObservableObject {
     var cardLogos = ["mc-logo-selector", "visa-logo", "am-logo"]
     var accountTypes: [String] = [AccountType.debit.rawValue, AccountType.creditcard.rawValue]
     var colors: [Color] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .pink, .purple, .gray]
-    
     var uiColors: [UIColor] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .systemPink, .purple, .gray]
     
     var isCreditCard: Bool {
@@ -89,7 +88,6 @@ class CreateAccountViewModel: ObservableObject {
             fatalError("Unresolved error \(error), \(error.userInfo)")
         }
     }
-    
     func fetchCard(with id: String) -> Card? {
         var card: Card?
         CoreDataManager.shared.context.perform {
@@ -142,11 +140,9 @@ extension CreateAccountViewModel {
         ccNumber = generateCCNumber()
         cvv = generateCVV()
     }
-    
     func createRandomBalance() -> Int {
         return randomNumberWith(digits: 5)
     }
-    
     func generateCCNumber() -> String {
         let result = randomNumberWith(digits: 4)
         let result2 = randomNumberWith(digits: 4)
@@ -154,11 +150,9 @@ extension CreateAccountViewModel {
         let result4 = randomNumberWith(digits: 4)
         return "\(result) \(result2) \(result3) \(result4)"
     }
-
     func generateCVV() -> String {
         return "\(randomNumberWith(digits: 3))"
     }
-
     func generateCardExpiration(amount: Int) -> Date {
         let currentDate = getCurrentDate()
         var dateComponent = DateComponents()
@@ -176,7 +170,6 @@ extension CreateAccountViewModel {
 
         return currentDate
     }
-
     func getCurrentDate() -> Date {
         let calendar = Calendar.current
         let now = Date()
@@ -193,7 +186,6 @@ extension CreateAccountViewModel {
 
         return now
     }
-    
     func clear() {
         firstName = ""
         lastName = ""
@@ -201,6 +193,7 @@ extension CreateAccountViewModel {
         selectedAccountType = 0
         selectedCardType = 0
         selectedCardColorType = 0
+        selectedCardColor = uiColors[selectedCardColorType]
     }
     
     func formatCreditLimit() {

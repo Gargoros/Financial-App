@@ -9,30 +9,24 @@ import SwiftUI
 
 struct ColorButtonMenu: View {
     
-    private var selectedSegment: Int = 0
-    private var selectedColor: Color = Color.finEndeavourBlue
-    private var colors: [Color] = [
-        Color.finEndeavourBlue,
-        Color.orange,
-        Color.black,
-        Color.red,
-        Color.green,
-        Color.purple,
-        Color.gray
-    ]
+    @EnvironmentObject var model: CreateAccountViewModel
     
     var body: some View {
         HStack {
-            ForEach(0..<colors.count, id: \.self) { index in
+            ForEach(model.colors.indices, id: \.self) { index in
+                
+                let isSelected = model.selectedCardColorType == index
+                
                 Button {
-                    // action
+                    model.selectedCardColorType = index
+                    model.selectedCardColor = model.uiColors[index]
                 } label: {
                     ZStack {
-                        ColorView(color: colors[index])
+                        ColorView(color: model.colors[index])
                         Image(.checkmarkSelector)
                             .resizable()
                             .renderingMode(.template)
-                            .opacity(selectedSegment == index ? 1 : 0)
+                            .opacity(isSelected ? 1 : 0)
                             .frame(width: 12.0, height: 10.0)
                             .foregroundStyle(Color.white)
                     }
@@ -45,4 +39,5 @@ struct ColorButtonMenu: View {
 
 #Preview {
     ColorButtonMenu()
+        .environmentObject(CreateAccountViewModel())
 }
