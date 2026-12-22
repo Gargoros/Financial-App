@@ -13,6 +13,20 @@ extension Account {
     public var accountCard: Card {
         card ?? Card()
     }
+    public var fullName: String {
+        let name = "\(firstName ?? "") \(lastName ?? "")"
+        return name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    public var isCreditCard: Bool {
+        type == AccountType.creditcard.rawValue
+    }
+    public var balanceTitle: String {
+        isCreditCard ? "Credit Limit" : "Available Balance"
+    }
+    public var maskedAccountNumber: String {
+        (acctNumber ?? "").maskedNumber
+    }
+    
     public var displayBalance: String {
         let currencyFormatter = NumberFormatter()
         currencyFormatter.usesGroupingSeparator = true

@@ -52,9 +52,7 @@ class CreateAccountViewModel: ObservableObject {
         return balanceFormatter.string(from: NSNumber(value: balance)) ?? "0"
     }
     var maskedCardNumber: String {
-        guard ccNumber.count >= 4 else { return "**** **** **** ****" }
-        let lastFour = ccNumber.suffix(4)
-        return "**** **** **** \(lastFour)"
+        ccNumber.maskedNumber
     }
     var isFormValid: Bool {
         guard !firstName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }

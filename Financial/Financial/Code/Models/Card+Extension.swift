@@ -14,7 +14,10 @@ extension Card {
         return formatter.string(from: expirationDate ?? Date())
     }
     
-    var cardColor: Color {
+    public var cardColor: Color {
         Color(uiColor: UIColor(hexString: color ?? "#000000"))
+    }
+    public var maskedCardNumber: String {
+        (number ?? "").maskedNumber
     }
 }

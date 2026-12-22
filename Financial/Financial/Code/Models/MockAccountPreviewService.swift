@@ -19,7 +19,7 @@ struct MockAccountPreviewService {
         account.balance = 94523.00
         account.firstName = "Tod"
         account.lastName = "Goward"
-        account.type = "Checking"
+        account.type = AccountType.debit.rawValue
         account.card = visaCard
         return account
     }()
@@ -30,7 +30,7 @@ struct MockAccountPreviewService {
         account.balance = 14433.00
         account.firstName = "Tod"
         account.lastName = "Goward"
-        account.type = "Credit Card"
+        account.type = AccountType.creditcard.rawValue
         account.card = amexCard
         return account
     }()

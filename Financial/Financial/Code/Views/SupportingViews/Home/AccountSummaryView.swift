@@ -9,20 +9,14 @@ import SwiftUI
 
 struct AccountSummaryView: View {
     
-    private var type = "creditcard"
-    
-//    init() {
-//        UITableView.appearance().tableFooterView = UIView()
-//        UITableView.appearance().backgroundColor = UIColor.clear
-//        
-//    }
+    @EnvironmentObject var account: Account
     
     var body: some View {
         VStack {
-            if type == "creditcard" {
+            if account.isCreditCard {
                 creditCard
             } else {
-                ddebitcard
+                debitCard
             }
         }
         .padding(.horizontal, 10)
@@ -39,7 +33,7 @@ private extension AccountSummaryView {
                             .customFont(.custom(.bold, 20))
                             .foregroundStyle(Color.finPrussianBlue)
                         Spacer()
-                        Text("**** **** **** 2864")
+                        Text(account.maskedAccountNumber)
                             .customFont(.custom(.medium, 15))
                             .foregroundStyle(Color.gray)
                     }
@@ -56,7 +50,7 @@ private extension AccountSummaryView {
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 0) {
-                        Text("Avaliable Credit Limit")
+                        Text("Available Credit Limit")
                             .customFont(.custom(.medium, 12))
                             .foregroundStyle(Color.gray)
                         Text("$999,999")
@@ -98,7 +92,7 @@ private extension AccountSummaryView {
                         .customFont(.custom(.bold, 14))
                         .foregroundStyle(Color.finPrussianBlue)
                     Spacer()
-                    Text("Fed 28, 2020")
+                    Text("Feb 28, 2020")
                         .customFont(.custom(.medium, 14))
                         .foregroundStyle(Color.gray)
                 }
@@ -123,7 +117,7 @@ private extension AccountSummaryView {
         .padding(.top, 10)
         .background(Color.finWhite)
     }
-    var ddebitcard: some View {
+    var debitCard: some View {
         VStack {
             VStack(spacing: 0) {
                 HStack {
@@ -148,6 +142,11 @@ private extension AccountSummaryView {
 }
 
 
-#Preview(traits: .fixedLayout(width: 310, height: 600)) {
+#Preview("Credit Card") {
     AccountSummaryView()
+        .environmentObject(MockAccountPreviewService.creditAccount)
+}
+#Preview("Debit Card") {
+    AccountSummaryView()
+        .environmentObject(MockAccountPreviewService.checkingAccount)
 }

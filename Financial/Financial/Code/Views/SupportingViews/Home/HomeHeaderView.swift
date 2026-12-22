@@ -14,7 +14,7 @@ struct HomeHeaderView: View {
     var body: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: -8) {
-                Text("Hi, \(account.firstName ?? "") \(account.lastName ?? "")")
+                Text(account.fullName)
                     .customFont(.custom(.bold, 24))
                 Text("Welcome to your favorite app.")
                     .customFont(.custom(.demibold, 16))

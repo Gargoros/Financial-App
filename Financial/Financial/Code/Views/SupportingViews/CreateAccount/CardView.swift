@@ -89,10 +89,10 @@ extension CardView {
         self.init(
             color: account.card?.cardColor ?? .black,
             balance: account.displayBalance,
-            balanceTitle: account.type == AccountType.creditcard.rawValue ? "Credit Limit" : "Available Balance",
+            balanceTitle: account.balanceTitle,
             logo: account.card?.logo ?? "visa-logo",
-            cardNumber: "**** **** **** \(account.card?.number?.suffix(4) ?? "****")",
-            cardHolder: "\(account.firstName ?? "") \(account.lastName ?? "")",
+            cardNumber: (account.card?.number ?? "").maskedNumber,
+            cardHolder: account.fullName,
             expirationDate: account.card?.cardExpDate ?? "--/--",
             cvv: account.card?.cvv ?? "***"
         )
