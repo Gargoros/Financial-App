@@ -11,6 +11,8 @@ struct CreateAccountView: View {
     
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var model: CreateAccountViewModel
+    @State private var showError = false
+    @State private var errorMessage = ""
     
     var body: some View {
         ZStack {
@@ -26,9 +28,22 @@ struct CreateAccountView: View {
         .onAppear {
             model.initAccount()
         }
+        .alert("Unable to create account", isPresented: $showError) {
+            Button("Ok", role: .cancel) { }
+        } message: {
+            Text(errorMessage)
+        }
     }
     func onCreateTapped() {
-        model.createAccount()
+        Task {
+            do {
+                try await model.createAccount()
+                dismiss()
+            } catch {
+                errorMessage = error.localizedDescription
+                showError = true
+            }
+        }
     }
 }
 
@@ -48,15 +63,21 @@ private extension CreateAccountView {
     var createAccountBtn: some View {
         Button {
             onCreateTapped()
-            dismiss()
         } label: {
             ZStack {
-                Text("CREATE ACCOUNT")
-                    .customFont(.custom(.bold, 22))
-                    .frame(width: 294, height: 34)
-                    .background(Color.finPrussianBlue)
-                    .cornerRadius(4)
-                    .foregroundStyle(Color.white)
+                Group {
+                    if model.isSaving {
+                        ProgressView()
+                            .tint(Color.finWhite)
+                    } else {
+                        Text("CREATE ACCOUNT")
+                            .customFont(.custom(.bold, 22))
+                    }
+                }
+                .frame(width: 294, height: 34)
+                .background(Color.finPrussianBlue)
+                .cornerRadius(4)
+                .foregroundStyle(Color.white)
                 RoundedRectangle(cornerRadius: 6)
                     .stroke(lineWidth: 2)
                     .foregroundStyle(Color.finPrussianBlue)
@@ -83,6 +104,7 @@ private extension CreateAccountView {
             .padding(.leading, 10)
         }
     }
+    
     var main: some View {
         VStack {
             accountSelector
@@ -105,9 +127,9 @@ private extension CreateAccountView {
             }
             .padding(.top, 10)
             createAccountBtn
-                .disabled(!model.isFormValid)
-                .opacity(model.isFormValid ? 1.0 : 0.5)
-                .animation(.easeInOut(duration: 0.3), value: model.isFormValid)
+                .disabled(!model.canSave)
+                .opacity(model.canSave ? 1.0 : 0.5)
+                .animation(.easeInOut(duration: 0.3), value: model.canSave)
         }
         
     }

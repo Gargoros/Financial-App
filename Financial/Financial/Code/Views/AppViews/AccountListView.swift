@@ -12,6 +12,7 @@ struct AccountListView: View {
     
     @FetchRequest(fetchRequest: Account.accountFetchRequest)
     private var accounts: FetchedResults<Account>
+    @State private var showCreateAccount = false
     
     var body: some View {
         NavigationStack{
@@ -34,6 +35,19 @@ struct AccountListView: View {
                 }
             }
             .navigationTitle("Accounts")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showCreateAccount.toggle()
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+
+                }
+            }
+            .sheet(isPresented: $showCreateAccount) {
+                CreateAccountView()
+            }
         }
     }
 }
