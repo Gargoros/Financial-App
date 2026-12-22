@@ -30,14 +30,10 @@ class CoreDataManager: ObservableObject {
         }
         return container
     }()
-    func save() {
+    func save() throws {
         let context = persistentContainer.viewContext
         if context.hasChanges {
-            do {
-                try context.save()
-            } catch let error {
-                print(error.localizedDescription)
-            }
+            try context.save()
         }
     }
 }

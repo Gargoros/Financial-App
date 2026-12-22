@@ -20,6 +20,20 @@ enum CardType: String {
     case mastercard
 }
 
+enum CreateAccountError: LocalizedError {
+    case alreadySaving
+    case invalidForm
+    
+    var errorDescription: String? {
+        switch self {
+        case .alreadySaving:
+            return "Account creation is already in progress."
+        case .invalidForm:
+            return "Please fill in all required fields"
+        }
+    }
+}
+
 class CreateAccountViewModel: ObservableObject {
     @Published var firstName = ""
     @Published var lastName = ""
@@ -33,6 +47,7 @@ class CreateAccountViewModel: ObservableObject {
     @Published var cvv = ""
     @Published var expDate = Date()
     @Published var creditLimit: Float = 0.0
+    @Published private(set) var isSaving = false
     
     var selectorLogos = ["mc-logo-selector", "visa-logo-selector", "am-logo-selector"]
     var cardLogos = ["mc-logo-selector", "visa-logo", "am-logo"]
@@ -62,12 +77,28 @@ class CreateAccountViewModel: ObservableObject {
         }
         return true
     }
+    var canSave: Bool {
+        isFormValid && !isSaving
+    }
     
-    func createAccount() {
-        let currentAccount = Account(context: CoreDataManager.shared.context)
-        CoreDataManager.shared.context.perform {
+    func createAccount() async throws {
+        guard !isSaving else {
+            throw CreateAccountError.alreadySaving
+        }
+        guard isFormValid else {
+            throw CreateAccountError.invalidForm
+        }
+        isSaving = true
+        
+        defer {
+            isSaving = false
+        }
+        let context = CoreDataManager.shared.context
+        
+        try await context.perform {
+            let currentAccount = Account(context: context)
             let accountNo = UUID().uuidString.suffix(6)
-            let currentCard = Card(context: CoreDataManager.shared.context)
+            let currentCard = Card(context: context)
             currentCard.expirationDate = self.expDate
             currentCard.number = self.ccNumber
             currentCard.cvv = self.cvv
@@ -89,14 +120,20 @@ class CreateAccountViewModel: ObservableObject {
             currentAccount.type = self.accountTypes[self.selectedAccountType]
             currentAccount.card = currentCard
             
-            CoreDataManager.shared.save()
-            self.clear()
+            do {
+                try CoreDataManager.shared.save()
+            } catch {
+                context.rollback()
+                throw error
+            }
+            
         }
+        clear()
     }
     func hasAccouns() -> Bool {
         let request: NSFetchRequest<Account> = Account.fetchRequest()
         var accounts: [Account] = []
-
+        
         do {
             for data in try CoreDataManager.shared.context.fetch(request) {
                 accounts.append(data)
@@ -155,6 +192,7 @@ class CreateAccountViewModel: ObservableObject {
 
 extension CreateAccountViewModel {
     func initAccount() {
+        clear()
         expDate = generateCardExpiration(amount: 2)
         ccNumber = generateCCNumber()
         cvv = generateCVV()
@@ -175,34 +213,34 @@ extension CreateAccountViewModel {
     func generateCardExpiration(amount: Int) -> Date {
         let currentDate = getCurrentDate()
         var dateComponent = DateComponents()
-
+        
         dateComponent.year = amount
         dateComponent.month = 1
-
+        
         if let futureDate = Calendar.current.date(byAdding: dateComponent, to: currentDate) {
             let formatter = DateFormatter()
             formatter.dateFormat = "MM/yy"
             self.displayExpDate = formatter.string(from: futureDate)
-
+            
             return futureDate
         }
-
+        
         return currentDate
     }
     func getCurrentDate() -> Date {
         let calendar = Calendar.current
         let now = Date()
         var nowComponents = DateComponents()
-
+        
         nowComponents.year = Calendar.current.component(.year, from: now)
         nowComponents.month = Calendar.current.component(.month, from: now)
         nowComponents.day = Calendar.current.component(.day, from: now)
         nowComponents.timeZone = NSTimeZone.local
-
+        
         if let now = calendar.date(from: nowComponents) {
             return now
         }
-
+        
         return now
     }
     func unformatCreditLimit() {
@@ -241,7 +279,7 @@ extension CreateAccountViewModel {
         currencyFormatter.numberStyle = .currency
         currencyFormatter.locale = Locale.current
         currencyFormatter.maximumFractionDigits = 0
-
+        
         if CharacterSet(charactersIn: acceptableNumbers).isSuperset(of: CharacterSet(charactersIn: limit)) {
             if let value = Float(limit) {
                 if let priceString = currencyFormatter.string(from: NSNumber(value: value)) {
