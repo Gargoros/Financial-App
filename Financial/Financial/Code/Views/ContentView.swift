@@ -25,5 +25,6 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(CreateAccountViewModel())
+        .environmentObject(AccountListViewModel())
         .environment(\.managedObjectContext, CoreDataManager.shared.context)
 }

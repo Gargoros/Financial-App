@@ -10,10 +10,15 @@ import CoreData
 
 struct AccountListView: View {
     
-//    @FetchRequest(fetchRequest: Account.accountFetchRequest)
-//    private var accounts: FetchedResults<Account>
+    @EnvironmentObject var accountsList: AccountListViewModel
+    
     let accounts: FetchedResults<Account>
     @State private var showCreateAccount = false
+    @State private var accountToDelete: Account?
+    @State private var showDeleteAlert = false
+    @State private var showError = false
+    @State private var errorMessage = ""
+    
     
     var body: some View {
         NavigationStack{
@@ -32,6 +37,15 @@ struct AccountListView: View {
                             Spacer()
                         }
                         .padding()
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) {
+                                accountToDelete = account
+                                showDeleteAlert = true
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
+
                     }
                 }
             }
@@ -49,6 +63,35 @@ struct AccountListView: View {
             .sheet(isPresented: $showCreateAccount) {
                 CreateAccountView()
             }
+            .alert("Delete account", isPresented: $showDeleteAlert) {
+                Button("Cancel", role: .cancel) {
+                    accountToDelete = nil
+                }
+                Button("Delete", role: .destructive) {
+                    deleteAccount()
+                }
+            } message: {
+                Text("Are you sure you want to delete this account \(accountToDelete?.maskedAccountNumber ?? "")?")
+            }
+            .alert("Unable to delete account", isPresented: $showError) {
+                Button("Ok", role: .cancel) {}
+            } message: {
+                Text(errorMessage)
+            }
+        }
+    }
+    private func deleteAccount() {
+        guard let accountToDelete else { return }
+        Task {
+            defer {
+                self.accountToDelete = nil
+            }
+            do {
+                try await accountsList.deleteAccount(accountToDelete)
+            } catch {
+                errorMessage = error.localizedDescription
+                showError = true
+            }
         }
     }
 }
@@ -60,4 +103,5 @@ struct AccountListView: View {
 
     AccountListView(accounts: accounts)
         .environmentObject(CreateAccountViewModel())
+        .environmentObject(AccountListViewModel())
 }
