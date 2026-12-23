@@ -12,6 +12,8 @@ struct FinancialApp: App {
     
     @StateObject private var accounts = CreateAccountViewModel()
     @StateObject private var accountsList = AccountListViewModel()
+    @StateObject private var createCard = CreateCardViewModel()
+    
     let manager = CoreDataManager.shared
     
     var body: some Scene {
@@ -19,6 +21,7 @@ struct FinancialApp: App {
             ContentView()
                 .environmentObject(accounts)
                 .environmentObject(accountsList)
+                .environmentObject(createCard)
                 .environment(\.managedObjectContext, manager.context)
         }
     }
