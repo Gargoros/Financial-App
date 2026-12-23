@@ -9,9 +9,7 @@ import SwiftUI
 
 extension Card {
     public var cardExpDate: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MM/yy"
-        return formatter.string(from: expirationDate ?? Date())
+        return expirationDate?.cardExpiration ?? "--/--"
     }
     
     public var cardColor: Color {
