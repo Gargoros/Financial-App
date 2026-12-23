@@ -10,8 +10,9 @@ import CoreData
 
 struct AccountListView: View {
     
-    @FetchRequest(fetchRequest: Account.accountFetchRequest)
-    private var accounts: FetchedResults<Account>
+//    @FetchRequest(fetchRequest: Account.accountFetchRequest)
+//    private var accounts: FetchedResults<Account>
+    let accounts: FetchedResults<Account>
     @State private var showCreateAccount = false
     
     var body: some View {
@@ -53,5 +54,10 @@ struct AccountListView: View {
 }
 
 #Preview {
-    AccountListView()
+    @Previewable @FetchRequest(
+        fetchRequest: Account.accountFetchRequest
+    ) var accounts: FetchedResults<Account>
+
+    AccountListView(accounts: accounts)
+        .environmentObject(CreateAccountViewModel())
 }

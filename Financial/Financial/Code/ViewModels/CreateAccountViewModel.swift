@@ -130,20 +130,6 @@ class CreateAccountViewModel: ObservableObject {
         }
         clear()
     }
-    func hasAccouns() -> Bool {
-        let request: NSFetchRequest<Account> = Account.fetchRequest()
-        var accounts: [Account] = []
-        
-        do {
-            for data in try CoreDataManager.shared.context.fetch(request) {
-                accounts.append(data)
-            }
-            if accounts.count > 0 { return true }
-            else { return false }
-        } catch let error as NSError {
-            fatalError("Unresolved error \(error), \(error.userInfo)")
-        }
-    }
     func fetchCard(with id: String) -> Card? {
         var card: Card?
         CoreDataManager.shared.context.perform {

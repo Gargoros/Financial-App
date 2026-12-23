@@ -6,17 +6,18 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct ContentView: View {
     
-    @EnvironmentObject var model: CreateAccountViewModel
+    @FetchRequest(fetchRequest: Account.accountFetchRequest)
+    private var accounts: FetchedResults<Account>
     
     var body: some View {
-        ZStack {
+        if accounts.isEmpty {
             CreateAccountView()
-            if model.hasAccouns() {
-                AccountListView()
-            }
+        } else {
+            AccountListView(accounts: accounts)
         }
     }
 }
@@ -24,4 +25,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(CreateAccountViewModel())
+        .environment(\.managedObjectContext, CoreDataManager.shared.context)
 }
