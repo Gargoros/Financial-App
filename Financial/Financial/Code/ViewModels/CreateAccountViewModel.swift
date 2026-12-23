@@ -41,7 +41,6 @@ class CreateAccountViewModel: ObservableObject {
     @Published var selectedAccountType = 0
     @Published var selectedCardType = 0
     @Published var selectedCardColorType = 0
-    @Published var selectedCardColor: UIColor = .finEndeavourBlue
     @Published var displayExpDate = ""
     @Published var ccNumber = ""
     @Published var cvv = ""
@@ -49,14 +48,13 @@ class CreateAccountViewModel: ObservableObject {
     @Published var creditLimit: Float = 0.0
     @Published private(set) var isSaving = false
     
-    var selectorLogos = ["mc-logo-selector", "visa-logo-selector", "am-logo-selector"]
-    var cardLogos = ["mc-logo-selector", "visa-logo", "am-logo"]
-    var accountTypes: [String] = [AccountType.debit.rawValue, AccountType.creditcard.rawValue]
-    var colors: [Color] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .pink, .purple, .gray]
-    var uiColors: [UIColor] = [.finEndeavourBlue, .finHokiBlue, .black, .red, .systemPink, .purple, .gray]
     var isCreditCard: Bool {
-        accountTypes[selectedAccountType] == AccountType.creditcard.rawValue
+        CardConfiguration.accountTypes[selectedAccountType] == AccountType.creditcard.rawValue
     }
+    var selectedCardColor: UIColor  {
+        CardConfiguration.uiColors[selectedCardColorType]
+    }
+    
     var displayBalance: String {
         let balanceFormatter = NumberFormatter()
         balanceFormatter.usesGroupingSeparator = true
@@ -105,7 +103,7 @@ class CreateAccountViewModel: ObservableObject {
             currentCard.id = String(accountNo)
             currentCard.dateCreated = Date()
             currentCard.color = self.selectedCardColor.hexString
-            currentCard.logo = self.cardLogos[self.selectedCardType]
+            currentCard.logo = CardConfiguration.cardLogos[self.selectedCardType]
             
             if self.isCreditCard {
                 currentAccount.balance = self.creditLimit
@@ -117,7 +115,7 @@ class CreateAccountViewModel: ObservableObject {
             currentAccount.firstName = self.firstName
             currentAccount.lastName = self.lastName
             currentAccount.dateCreated = Date()
-            currentAccount.type = self.accountTypes[self.selectedAccountType]
+            currentAccount.type = CardConfiguration.accountTypes[self.selectedAccountType]
             currentAccount.card = currentCard
             
             do {
@@ -251,7 +249,6 @@ extension CreateAccountViewModel {
         selectedAccountType = 0
         selectedCardType = 0
         selectedCardColorType = 0
-        selectedCardColor = uiColors[selectedCardColorType]
         clearCreditLimit()
     }
     func formatCreditLimit() {

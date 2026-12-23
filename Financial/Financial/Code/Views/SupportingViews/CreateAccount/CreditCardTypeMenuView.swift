@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct CreditCardTypeMenuView: View {
-    
-    @EnvironmentObject var model: CreateAccountViewModel
-    
+    let logos: [String]
+    @Binding var selectedCardType: Int
+        
     var body: some View {
         VStack {
             VStack(alignment: .leading, spacing: 3) {
@@ -22,11 +22,11 @@ struct CreditCardTypeMenuView: View {
             }
             .padding(.top, 15)
             HStack {
-                ForEach(model.selectorLogos.indices, id: \.self) { index in
-                    let logo = model.selectorLogos[index]
-                    let isSelected = model.selectedCardType == index
+                ForEach(logos.indices, id: \.self) { index in
+                    let logo = logos[index]
+                    let isSelected = selectedCardType == index
                     Button {
-                        model.selectedCardType = index
+                        selectedCardType = index
                     } label: {
                         VStack(spacing: 10) {
                             Image(logo)
@@ -46,6 +46,12 @@ struct CreditCardTypeMenuView: View {
 }
 
 #Preview {
-    CreditCardTypeMenuView()
-        .environmentObject(CreateAccountViewModel())
+    @Previewable @State var selectedCardType = 0
+    
+    CreditCardTypeMenuView(
+        logos: ["visa-logo-selector",
+                "mc-logo-selector",
+                "am-logo-selector"
+               ],
+        selectedCardType: $selectedCardType)
 }

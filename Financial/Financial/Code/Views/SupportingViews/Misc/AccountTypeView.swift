@@ -13,7 +13,7 @@ struct AccountTypeView: View {
     
     var body: some View {
         HStack(spacing: 15) {
-            ForEach(model.accountTypes.indices, id: \.self) { index in
+            ForEach(CardConfiguration.accountTypes.indices, id: \.self) { index in
                 let isSelected = model.selectedAccountType == index
                 Button {
                     model.selectedAccountType = index
@@ -29,7 +29,7 @@ struct AccountTypeView: View {
                                 .frame(width: 10, height: 8)
                                 .foregroundStyle(isSelected ? Color.white : Color.clear)
                         }
-                        Text(model.accountTypes[index])
+                        Text(CardConfiguration.accountTypes[index])
                             .customFont(.custom(.medium, 14))
                             .foregroundStyle(Color.finDustyGray)
                     }

@@ -110,19 +110,21 @@ private extension CreateAccountView {
             accountSelector
             AccountFormView()
             VStack {
-                CreditCardTypeMenuView()
+                CreditCardTypeMenuView(
+                    logos: CardConfiguration.selectorLogos,
+                    selectedCardType: $model.selectedCardType)
                 CardView(
                     color: Color(uiColor: model.selectedCardColor),
                     balance: model.displayBalance,
                     balanceTitle: model.isCreditCard ? "Credit Limit" : "Available Balance",
-                    logo: model.cardLogos[model.selectedCardType],
+                    logo: CardConfiguration.cardLogos[model.selectedCardType],
                     cardNumber: model.maskedCardNumber,
                     cardHolder: "\(model.firstName) \(model.lastName)",
                     expirationDate: model.displayExpDate,
                     cvv: model.cvv
                 )
                 .padding(.vertical, 20)
-                ColorButtonMenu()
+                ColorButtonMenu(uiColors: CardConfiguration.uiColors, selectedCardColorType: $model.selectedCardColorType)
                 Spacer()
             }
             .padding(.top, 10)
