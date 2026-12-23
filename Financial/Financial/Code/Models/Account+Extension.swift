@@ -26,6 +26,9 @@ extension Account {
     public var maskedAccountNumber: String {
         (acctNumber ?? "").maskedNumber
     }
+    public var hasCard: Bool {
+        card != nil
+    }
     
     public var displayBalance: String {
         let currencyFormatter = NumberFormatter()

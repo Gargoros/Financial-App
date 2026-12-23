@@ -34,6 +34,17 @@ struct MockAccountPreviewService {
         account.card = amexCard
         return account
     }()
+    
+    static var accountWithoutCard: Account = {
+        let account = Account(context: moc)
+        account.acctNumber = "34107"
+        account.balance = 14433.00
+        account.firstName = "Tod"
+        account.lastName = "Goward"
+        account.type = AccountType.creditcard.rawValue
+        account.card = nil
+        return account
+    }()
     // Visa Card
     static let visaCard: Card = {
         let card = Card(context: moc)

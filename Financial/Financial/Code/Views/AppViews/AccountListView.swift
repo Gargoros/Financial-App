@@ -27,13 +27,19 @@ struct AccountListView: View {
                     ForEach(accounts) { account in
                         HStack {
                             Spacer()
-                            NavigationLink {
-                                AccountHomeView()
-                                    .environmentObject(account)
-                            } label: {
-                                CardView(account: account)
+                            if account.hasCard {
+                                NavigationLink {
+                                    AccountHomeView()
+                                        .environmentObject(account)
+                                } label: {
+                                    CardView(account: account)
+                                }
+                                .buttonStyle(PlainButtonStyle())
+                            } else {
+                                EmptyCardView() {
+                                    print("Create card for \(account.maskedAccountNumber)")
+                                }
                             }
-                            .buttonStyle(PlainButtonStyle())
                             Spacer()
                         }
                         .padding()

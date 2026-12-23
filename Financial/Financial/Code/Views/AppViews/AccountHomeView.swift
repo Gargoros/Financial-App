@@ -19,7 +19,14 @@ struct AccountHomeView: View {
             ScrollView {
                 VStack {
                     HomeHeaderView(account: _account)
-                    CardView(account: account)
+                    if account.hasCard {
+                        CardView(account: account)
+                    } else {
+                        EmptyCardView() {
+                            print("Create new card")
+                        }
+                    }
+                    
                     Divider()
                     HomeSubmenuView()
                     AccountSummaryView()
@@ -30,8 +37,13 @@ struct AccountHomeView: View {
     }
 }
 
-#Preview {
+#Preview("Account with card") {
     AccountHomeView()
         .environmentObject(MockAccountPreviewService.creditAccount)
+
+}
+#Preview("Account without card") {
+    AccountHomeView()
+        .environmentObject(MockAccountPreviewService.accountWithoutCard)
 
 }
