@@ -77,7 +77,7 @@ struct CardLimitView: View {
                     }
                     .onChange(of: model.limit, { _, newValue in
                         if isFocused {
-                            model.creditLimit = Float(newValue) ?? 0
+                            model.updateCreditLimit(from: newValue)
                         }
                     })
                     .onChange(of: model.selectedCurrency, { _, _ in

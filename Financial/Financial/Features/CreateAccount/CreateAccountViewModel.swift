@@ -24,7 +24,7 @@ enum CreateAccountError: LocalizedError {
     }
 }
 
-class CreateAccountViewModel: ObservableObject {
+final class CreateAccountViewModel: ObservableObject {
     
     private let cardGenerator = CardGenerator()
     
@@ -37,7 +37,7 @@ class CreateAccountViewModel: ObservableObject {
     @Published var ccNumber = ""
     @Published var cvv = ""
     @Published var expDate = Date()
-    @Published var creditLimit: Float = 0.0
+    @Published var creditLimit: Decimal = .zero
     @Published var selectedCurrency: Currency = .usd
     @Published private(set) var isSaving = false
     
@@ -69,6 +69,16 @@ class CreateAccountViewModel: ObservableObject {
         isFormValid && !isSaving
     }
     
+    func updateCreditLimit(from value: String) {
+        guard !value.isEmpty,
+              value.allSatisfy({ $0.isNumber }),
+              let amount = Decimal(string: value),
+              amount.isFinite else {
+            creditLimit = .zero
+            return
+        }
+        creditLimit = amount
+    }
     func updateCreditLimitCurrency() {
         guard !limit.isEmpty else { return }
         limit = creditLimit.formatted(.currency(code: selectedCurrency.rawValue))
@@ -99,12 +109,8 @@ class CreateAccountViewModel: ObservableObject {
             currentCard.color = self.selectedCardColor.hexString
             currentCard.logo = CardConfiguration.cardLogos[self.selectedCardType]
             
-            if self.isCreditCard {
-                currentAccount.balance = self.creditLimit
-            } else {
-                currentAccount.balance = Float(self.createRandomBalance())
-            }
-            
+            let balance = self.isCreditCard ? self.creditLimit : Decimal(self.createRandomBalance())
+            currentAccount.balanceDecimal = NSDecimalNumber(decimal: balance)
             currentAccount.acctNumber = String(accountNo)
             currentAccount.firstName = self.firstName
             currentAccount.lastName = self.lastName
@@ -184,15 +190,11 @@ extension CreateAccountViewModel {
             limit = ""
             return
         }
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.usesGroupingSeparator = false
-        formatter.maximumFractionDigits = 2
-        limit = formatter.string(from: NSNumber(value: creditLimit)) ?? ""
+        limit = NSDecimalNumber(decimal: creditLimit).stringValue
     }
     func clearCreditLimit() {
         limit = ""
-        creditLimit = 0
+        creditLimit = .zero
     }
     func clear() {
         firstName = ""
@@ -205,16 +207,11 @@ extension CreateAccountViewModel {
         clearCreditLimit()
     }
     func formatCreditLimit() {
-        guard !limit.isEmpty else {
+        updateCreditLimit(from: limit)
+        guard creditLimit > .zero else {
             clearCreditLimit()
             return
         }
-        guard limit.allSatisfy({ $0.isNumber }), let value = Float(limit), value.isFinite else {
-            clearCreditLimit()
-            return
-        }
-        creditLimit = value
         updateCreditLimitCurrency()
     }
 }
-

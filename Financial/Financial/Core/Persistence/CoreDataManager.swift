@@ -11,29 +11,39 @@ import Combine
 
 class CoreDataManager: ObservableObject {
     
-    static var shared = CoreDataManager()
+    static let shared = CoreDataManager()
+    let persistentContainer: NSPersistentContainer
     
     private init() {
+        persistentContainer = NSPersistentContainer(name: "FinancialApp")
         persistentContainer.viewContext.automaticallyMergesChangesFromParent = true
+        persistentContainer.loadPersistentStores { [weak self] _, error in
+            if let error {
+                print(error.localizedDescription)
+                return
+            }
+            self?.runBalanceMigration()
+        }
     }
     
     public var context: NSManagedObjectContext {
-        get { return persistentContainer.viewContext }
+        persistentContainer.viewContext
     }
-    var persistentContainer: NSPersistentContainer = {
-        let container = NSPersistentContainer(name: "FinancialApp")
-        container.loadPersistentStores { (storeDescription, error) in
-            guard error == nil else {
-                print(error?.localizedDescription as Any)
-                return
-            }
-        }
-        return container
-    }()
     func save() throws {
         let context = persistentContainer.viewContext
         if context.hasChanges {
             try context.save()
+        }
+    }
+    private func runBalanceMigration() {
+        let backgroundContext = persistentContainer.newBackgroundContext()
+        backgroundContext.perform {
+            do {
+                let service = BalanceMigrationService()
+                try service.migrateBalances(in: backgroundContext)
+            } catch {
+                print(error.localizedDescription)
+            }
         }
     }
 }

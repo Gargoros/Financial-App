@@ -33,12 +33,20 @@ extension Account {
         card != nil
     }
     var currency: Currency {
-        guard let currencyCode, let currency = Currency(rawValue: currencyCode) else { return .usd}
+        guard let currencyCode,
+              let currency = Currency(rawValue: currencyCode) else {
+            return .usd
+        }
         return currency
     }
-    
+    var decimalBalance: Decimal {
+        if let balanceDecimal {
+            return balanceDecimal.decimalValue
+        }
+        return Decimal(string: String(balance), locale: Locale(identifier: "en_US_POSIX")) ?? 0
+    }
     public var displayBalance: String {
-        balance.formatted(.currency(code: currency.rawValue))
+        decimalBalance.formatted(.currency(code: currency.rawValue))
     }
     static var accountFetchRequest: NSFetchRequest<Account> {
         let request: NSFetchRequest<Account> = Account.fetchRequest()

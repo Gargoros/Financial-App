@@ -371,6 +371,16 @@
         }
       }
     },
+    "Invalid balance during migration." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некорректный баланс при переносе данных."
+          }
+        }
+      }
+    },
     "Last Bill Amount" : {
       "localizations" : {
         "ru" : {

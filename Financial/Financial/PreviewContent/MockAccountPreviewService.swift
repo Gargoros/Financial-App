@@ -16,7 +16,8 @@ struct MockAccountPreviewService {
     static var checkingAccount: Account = {
         let account = Account(context: moc)
         account.acctNumber = "12769"
-        account.balance = 94523.00
+        account.balanceDecimal = 94523.00
+        account.currencyCode = Currency.usd.rawValue
         account.firstName = "Tod"
         account.lastName = "Goward"
         account.type = AccountType.debit.rawValue
@@ -27,7 +28,8 @@ struct MockAccountPreviewService {
     static var creditAccount: Account = {
         let account = Account(context: moc)
         account.acctNumber = "34107"
-        account.balance = 14433.00
+        account.balanceDecimal = 14433.00
+        account.currencyCode = Currency.pln.rawValue
         account.firstName = "Tod"
         account.lastName = "Goward"
         account.type = AccountType.creditcard.rawValue
@@ -38,7 +40,8 @@ struct MockAccountPreviewService {
     static var accountWithoutCard: Account = {
         let account = Account(context: moc)
         account.acctNumber = "34107"
-        account.balance = 14433.00
+        account.balanceDecimal = 14433.00
+        account.currencyCode = Currency.byn.rawValue
         account.firstName = "Tod"
         account.lastName = "Goward"
         account.type = AccountType.creditcard.rawValue
