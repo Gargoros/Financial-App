@@ -99,6 +99,7 @@ private extension CreateAccountView {
             .padding(.top, 15)
             HStack(alignment: .center) {
                 AccountTypeView()
+                CurrencyPickerView(selectedCurrency: $model.selectedCurrency)
                 Spacer()
             }
             .padding(.leading, 10)

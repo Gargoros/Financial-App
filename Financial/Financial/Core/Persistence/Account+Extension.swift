@@ -32,18 +32,13 @@ extension Account {
     public var hasCard: Bool {
         card != nil
     }
+    var currency: Currency {
+        guard let currencyCode, let currency = Currency(rawValue: currencyCode) else { return .usd}
+        return currency
+    }
     
     public var displayBalance: String {
-        let currencyFormatter = NumberFormatter()
-        currencyFormatter.usesGroupingSeparator = true
-        currencyFormatter.numberStyle = .currency
-        currencyFormatter.locale = Locale.current
-        currencyFormatter.maximumFractionDigits = 0
-        if let priceString = currencyFormatter.string(from: NSNumber(value: self.balance)) {
-            return priceString
-        } else {
-            return "$0.00"
-        }
+        balance.formatted(.currency(code: currency.rawValue))
     }
     static var accountFetchRequest: NSFetchRequest<Account> {
         let request: NSFetchRequest<Account> = Account.fetchRequest()

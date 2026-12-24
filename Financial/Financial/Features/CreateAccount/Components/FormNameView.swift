@@ -80,6 +80,11 @@ struct CardLimitView: View {
                             model.creditLimit = Float(newValue) ?? 0
                         }
                     })
+                    .onChange(of: model.selectedCurrency, { _, _ in
+                        if !isFocused {
+                            model.updateCreditLimitCurrency()
+                        }
+                    })
                     .toolbar {
                         ToolbarItemGroup(placement: .keyboard) {
                             Spacer()

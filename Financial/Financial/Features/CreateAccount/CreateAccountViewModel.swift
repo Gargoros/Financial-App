@@ -38,6 +38,7 @@ class CreateAccountViewModel: ObservableObject {
     @Published var cvv = ""
     @Published var expDate = Date()
     @Published var creditLimit: Float = 0.0
+    @Published var selectedCurrency: Currency = .usd
     @Published private(set) var isSaving = false
     
     var displayExpDate: String {
@@ -50,13 +51,8 @@ class CreateAccountViewModel: ObservableObject {
         CardConfiguration.uiColors[selectedCardColorType]
     }
     var displayBalance: String {
-        let balanceFormatter = NumberFormatter()
-        balanceFormatter.usesGroupingSeparator = true
-        balanceFormatter.numberStyle = .currency
-        balanceFormatter.locale = Locale.current
-        balanceFormatter.maximumFractionDigits = 0
         let balance = isCreditCard ? creditLimit : 0
-        return balanceFormatter.string(from: NSNumber(value: balance)) ?? "0"
+        return balance.formatted(.currency(code: selectedCurrency.rawValue))
     }
     var maskedCardNumber: String {
         ccNumber.maskedNumber
@@ -73,6 +69,10 @@ class CreateAccountViewModel: ObservableObject {
         isFormValid && !isSaving
     }
     
+    func updateCreditLimitCurrency() {
+        guard !limit.isEmpty else { return }
+        limit = creditLimit.formatted(.currency(code: selectedCurrency.rawValue))
+    }
     func createAccount() async throws {
         guard !isSaving else {
             throw CreateAccountError.alreadySaving
@@ -110,6 +110,7 @@ class CreateAccountViewModel: ObservableObject {
             currentAccount.lastName = self.lastName
             currentAccount.dateCreated = Date()
             currentAccount.type = CardConfiguration.accountTypes[self.selectedAccountType].rawValue
+            currentAccount.currencyCode = self.selectedCurrency.rawValue
             currentAccount.card = currentCard
             
             do {
@@ -200,6 +201,7 @@ extension CreateAccountViewModel {
         selectedAccountType = 0
         selectedCardType = 0
         selectedCardColorType = 0
+        selectedCurrency = .usd
         clearCreditLimit()
     }
     func formatCreditLimit() {
@@ -207,26 +209,12 @@ extension CreateAccountViewModel {
             clearCreditLimit()
             return
         }
-        let currencyFormatter = NumberFormatter()
-        let acceptableNumbers: String = "0987654321"
-        currencyFormatter.usesGroupingSeparator = true
-        currencyFormatter.numberStyle = .currency
-        currencyFormatter.locale = Locale.current
-        currencyFormatter.maximumFractionDigits = 0
-        
-        if CharacterSet(charactersIn: acceptableNumbers).isSuperset(of: CharacterSet(charactersIn: limit)) {
-            if let value = Float(limit) {
-                if let priceString = currencyFormatter.string(from: NSNumber(value: value)) {
-                    self.limit = priceString
-                    self.creditLimit = value
-                } else {
-                    self.limit = "$0.00"
-                    self.creditLimit = 0
-                }
-            }
-        } else {
-            print("Invalid String \(limit)")
+        guard limit.allSatisfy({ $0.isNumber }), let value = Float(limit), value.isFinite else {
+            clearCreditLimit()
+            return
         }
+        creditLimit = value
+        updateCreditLimitCurrency()
     }
 }
 
