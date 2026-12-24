@@ -9,33 +9,6 @@ import SwiftUI
 import Combine
 import CoreData
 
-enum AccountType: String {
-    case debit = "Debit Card"
-    case creditcard = "Credit Card"
-    
-    var localizedTitle: LocalizedStringKey {
-        switch self {
-        case .debit:
-            "Debit Card"
-        case .creditcard:
-            "Credit Card"
-        }
-    }
-    var balanceTitle: String {
-        switch self {
-        case .debit:
-            String(localized: "Available Balance")
-        case .creditcard:
-            String(localized: "Credit Limit")
-        }
-    }
-}
-
-enum CardType: String {
-    case americanexpress
-    case visa
-    case mastercard
-}
 
 enum CreateAccountError: LocalizedError {
     case alreadySaving
