@@ -17,11 +17,11 @@ enum CreateCardError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .alreadySaving:
-            "Card creation is already in progress."
+            String(localized: "Card creation is already in progress.")
         case .cardAlreadyExists:
-            "This account already has a card."
+            String(localized: "This account already has a card.")
         case .accountNotFound:
-            "Account not found."
+            String(localized: "Account not found.")
         }
     }
 }

@@ -29,7 +29,7 @@ struct AccountTypeView: View {
                                 .frame(width: 10, height: 8)
                                 .foregroundStyle(isSelected ? Color.white : Color.clear)
                         }
-                        Text(CardConfiguration.accountTypes[index])
+                        Text(CardConfiguration.accountTypes[index].localizedTitle)
                             .customFont(.custom(.medium, 14))
                             .foregroundStyle(Color.finDustyGray)
                     }

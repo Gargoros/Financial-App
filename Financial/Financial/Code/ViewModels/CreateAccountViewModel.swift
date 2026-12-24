@@ -12,6 +12,23 @@ import CoreData
 enum AccountType: String {
     case debit = "Debit Card"
     case creditcard = "Credit Card"
+    
+    var localizedTitle: LocalizedStringKey {
+        switch self {
+        case .debit:
+            "Debit Card"
+        case .creditcard:
+            "Credit Card"
+        }
+    }
+    var balanceTitle: String {
+        switch self {
+        case .debit:
+            String(localized: "Available Balance")
+        case .creditcard:
+            String(localized: "Credit Limit")
+        }
+    }
 }
 
 enum CardType: String {
@@ -27,9 +44,9 @@ enum CreateAccountError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .alreadySaving:
-            return "Account creation is already in progress."
+            return String(localized: "Account creation is already in progress.")
         case .invalidForm:
-            return "Please fill in all required fields"
+            return String(localized: "Please fill in all required fields")
         }
     }
 }
@@ -54,7 +71,7 @@ class CreateAccountViewModel: ObservableObject {
         expDate.cardExpiration
     }
     var isCreditCard: Bool {
-        CardConfiguration.accountTypes[selectedAccountType] == AccountType.creditcard.rawValue
+        CardConfiguration.accountTypes[selectedAccountType] == .creditcard
     }
     var selectedCardColor: UIColor  {
         CardConfiguration.uiColors[selectedCardColorType]
@@ -119,7 +136,7 @@ class CreateAccountViewModel: ObservableObject {
             currentAccount.firstName = self.firstName
             currentAccount.lastName = self.lastName
             currentAccount.dateCreated = Date()
-            currentAccount.type = CardConfiguration.accountTypes[self.selectedAccountType]
+            currentAccount.type = CardConfiguration.accountTypes[self.selectedAccountType].rawValue
             currentAccount.card = currentCard
             
             do {

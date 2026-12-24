@@ -116,7 +116,7 @@ private extension CreateAccountView {
                 CardView(
                     color: Color(uiColor: model.selectedCardColor),
                     balance: model.displayBalance,
-                    balanceTitle: model.isCreditCard ? "Credit Limit" : "Available Balance",
+                    balanceTitle: CardConfiguration.accountTypes[model.selectedAccountType].balanceTitle,
                     logo: CardConfiguration.cardLogos[model.selectedCardType],
                     cardNumber: model.maskedCardNumber,
                     cardHolder: "\(model.firstName) \(model.lastName)",

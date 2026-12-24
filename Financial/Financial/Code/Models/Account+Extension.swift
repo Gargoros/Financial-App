@@ -21,7 +21,10 @@ extension Account {
         type == AccountType.creditcard.rawValue
     }
     public var balanceTitle: String {
-        isCreditCard ? "Credit Limit" : "Available Balance"
+        guard let type, let accountType = AccountType(rawValue: type) else {
+            return AccountType.debit.balanceTitle
+        }
+        return accountType.balanceTitle
     }
     public var maskedAccountNumber: String {
         (acctNumber ?? "").maskedNumber
