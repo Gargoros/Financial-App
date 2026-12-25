@@ -8,23 +8,26 @@
 import SwiftUI
 
 struct ScaledFont: ViewModifier {
-    @Environment(\.sizeCategory) var sizeCategory
-    var name: String
-    var size: CGFloat
-
+    let name: String
+    let size: CGFloat
+    
     func body(content: Content) -> some View {
-       let scaledSize = UIFontMetrics.default.scaledValue(for: size)
-        return content.font(.custom(name, size: scaledSize))
+        content.font(.custom(name, size: size))
+    }
+}
+struct TextShadow: ViewModifier {
+    func body(content: Content) -> some View {
+        content.shadow(color: .black.opacity(0.2), radius: 1, x: 0, y: 1)
     }
 }
 
-extension View {
-    func customFont(_ font: CustomTextStyle) -> some View {
-        return scaledFont(name: font.name.rawValue, size: CGFloat(font.size))
-    }
 
-    private func scaledFont(name: String, size: CGFloat) -> some View {
-        return self.modifier(ScaledFont(name: name, size: size))
+extension View {
+    func textShadow() -> some View {
+        modifier(TextShadow())
+    }
+    func customFont(_ font: CustomTextStyle) -> some View {
+        return self.modifier(ScaledFont(name: font.name.rawValue, size: CGFloat(font.size)))
     }
 }
 
