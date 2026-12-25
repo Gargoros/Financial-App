@@ -10,9 +10,11 @@ import SwiftUI
 struct CreditCardStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .frame(width: 75, height: 80)
-            .background(Color.white)
-            .cornerRadius(10)
-            .buttonStyle(PlainButtonStyle())
+            .frame(maxWidth: .infinity)
+            .frame(height: 80)
+            .background(Color.finWhite)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .scaleEffect(configuration.isPressed ? 0.95 : 1)
+            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
     }
 }

@@ -30,10 +30,13 @@ struct CreditCardTypeMenuView: View {
                     } label: {
                         VStack(spacing: 10) {
                             Image(logo)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(maxWidth: 60, maxHeight: 40)
                             Image(systemName: "creditcard.fill")
-                                
-                                .foregroundStyle(.finJungleGreen)
+                                .foregroundStyle(.finRegalBlue)
                                 .opacity(isSelected ? 1.0 : 0.0)
+                                .animation(.easeInOut(duration: 0.2), value: isSelected)
                         }
                     }
                     .buttonStyle(CreditCardStyle())
@@ -41,17 +44,28 @@ struct CreditCardTypeMenuView: View {
             }
             .padding(.top, 20)
         }
-        .background(Color.clear)
     }
 }
 
-#Preview {
+#Preview("Card type selection") {
     @Previewable @State var selectedCardType = 0
-    
-    CreditCardTypeMenuView(
-        logos: ["visa-logo-selector",
-                "mc-logo-selector",
-                "am-logo-selector"
-               ],
-        selectedCardType: $selectedCardType)
+
+    ScrollView {
+        VStack(spacing: 20) {
+            ForEach([260, 301, 350, 400], id: \.self) { width in
+                VStack {
+                    Text("Width: \(width)")
+
+                    CreditCardTypeMenuView(
+                        logos: CardConfiguration.selectorLogos,
+                        selectedCardType: $selectedCardType
+                    )
+                    .frame(width: CGFloat(width))
+                }
+            }
+        }
+        .padding(.vertical)
+    }
+    .environment(\.locale, Locale(identifier: "ru"))
+    .dynamicTypeSize(.xxLarge)
 }
