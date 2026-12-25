@@ -27,7 +27,7 @@ struct CardBackgroundView: View {
                 .opacity(0.84)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .aspectRatio(301.0 / 180.0, contentMode: .fit)
+        .aspectRatio(CardLayout.aspectRatio, contentMode: .fit)
     }
 }
 

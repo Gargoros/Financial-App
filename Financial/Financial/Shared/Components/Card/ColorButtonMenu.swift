@@ -11,9 +11,12 @@ struct ColorButtonMenu: View {
     
     let uiColors: [UIColor]
     @Binding var selectedCardColorType: Int
+    private let columns = [
+        GridItem(.adaptive(minimum: 44), spacing: 8)
+    ]
     
     var body: some View {
-        HStack {
+        LazyVGrid(columns: columns, spacing: 8) {
             ForEach(uiColors.indices, id: \.self) { index in
                 
                 let isSelected = selectedCardColorType == index
@@ -30,6 +33,8 @@ struct ColorButtonMenu: View {
                             .frame(width: 12.0, height: 10.0)
                             .foregroundStyle(Color.white)
                     }
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(PlainButtonStyle())
             }
@@ -37,9 +42,18 @@ struct ColorButtonMenu: View {
     }
 }
 
-#Preview {
+#Preview("Card stress test") {
     @Previewable @State var selectedCardColorType = 0
-    ColorButtonMenu(
-        uiColors: [.red, .gray, .purple],
-        selectedCardColorType: $selectedCardColorType)
+    ScrollView {
+        VStack(spacing: 20) {
+            ForEach([260, 300, 350, 400], id: \.self) { width in
+                ColorButtonMenu(
+                    uiColors: CardConfiguration.uiColors,
+                    selectedCardColorType: $selectedCardColorType)
+                .frame(width: CGFloat(width))
+            }
+        }
+        .padding()
+    }
+    .environment(\.dynamicTypeSize, .xxLarge)
 }
