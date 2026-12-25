@@ -29,6 +29,7 @@ enum CreateCardError: LocalizedError {
 final class CreateCardViewModel: ObservableObject {
     
     private let cardGenerator = CardGenerator()
+    private let cardService = CardService()
     @Published var selectedCardType: Int = 0
     @Published var selectedCardColorType: Int = 0
     @Published var ccNumber: String = ""
@@ -54,7 +55,6 @@ final class CreateCardViewModel: ObservableObject {
         cvv = cardGenerator.generateCVV()
         expDate = cardGenerator.generateExpirationDate(years: 2)
     }
-    
     func createCard(for account: Account) async throws {
         guard !isSaving else {
             throw CreateCardError.alreadySaving
@@ -66,6 +66,14 @@ final class CreateCardViewModel: ObservableObject {
         let context = CoreDataManager.shared.context
         let accountID = account.objectID
         
+        let data = CardCreationData(
+            number: ccNumber,
+            cvv: cvv,
+            expirationDate: expDate,
+            color: selectedCardColor.hexString,
+            logo: CardConfiguration.cardLogos[selectedCardType]
+        )
+        
         try await context.perform {
             guard let currentAccount = try context.existingObject(with: accountID) as? Account else {
                 throw CreateCardError.accountNotFound
@@ -73,23 +81,15 @@ final class CreateCardViewModel: ObservableObject {
             guard !currentAccount.hasCard else {
                 throw CreateCardError.cardAlreadyExists
             }
-            let currentCard = Card(context: context)
-            currentCard.expirationDate = self.expDate
-            currentCard.number = self.ccNumber
-            currentCard.cvv = self.cvv
-            currentCard.id = UUID().uuidString
-            currentCard.dateCreated = Date()
-            currentCard.color = self.selectedCardColor.hexString
-            currentCard.logo = CardConfiguration.cardLogos[self.selectedCardType]
+            let currentCard = self.cardService.createCard(from: data, in: context)
             currentAccount.card = currentCard
             
             do {
-                try CoreDataManager.shared.save()
+                try context.save()
             } catch {
                 context.rollback()
                 throw error
             }
         }
     }
-    
 }

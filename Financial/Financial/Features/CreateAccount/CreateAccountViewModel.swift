@@ -26,6 +26,7 @@ enum CreateAccountError: LocalizedError {
 
 final class CreateAccountViewModel: ObservableObject {
     
+    private let cardService = CardService()
     private let cardGenerator = CardGenerator()
     
     @Published var firstName = ""
@@ -96,19 +97,17 @@ final class CreateAccountViewModel: ObservableObject {
             isSaving = false
         }
         let context = CoreDataManager.shared.context
-        
+        let data = CardCreationData(
+            number: ccNumber,
+            cvv: cvv,
+            expirationDate: expDate,
+            color: selectedCardColor.hexString,
+            logo: CardConfiguration.cardLogos[selectedCardType]
+        )
         try await context.perform {
             let currentAccount = Account(context: context)
             let accountNo = UUID().uuidString.suffix(6)
-            let currentCard = Card(context: context)
-            currentCard.expirationDate = self.expDate
-            currentCard.number = self.ccNumber
-            currentCard.cvv = self.cvv
-            currentCard.id = String(accountNo)
-            currentCard.dateCreated = Date()
-            currentCard.color = self.selectedCardColor.hexString
-            currentCard.logo = CardConfiguration.cardLogos[self.selectedCardType]
-            
+            let currentCard = self.cardService.createCard(from: data, in: context)
             let balance = self.isCreditCard ? self.creditLimit : Decimal(self.createRandomBalance())
             currentAccount.balanceDecimal = NSDecimalNumber(decimal: balance)
             currentAccount.acctNumber = String(accountNo)
@@ -118,62 +117,16 @@ final class CreateAccountViewModel: ObservableObject {
             currentAccount.type = CardConfiguration.accountTypes[self.selectedAccountType].rawValue
             currentAccount.currencyCode = self.selectedCurrency.rawValue
             currentAccount.card = currentCard
-            
             do {
-                try CoreDataManager.shared.save()
+                try context.save()
             } catch {
                 context.rollback()
                 throw error
             }
-            
         }
         clear()
     }
-    func fetchCard(with id: String) -> Card? {
-        var card: Card?
-        CoreDataManager.shared.context.perform {
-            let request: NSFetchRequest<Card> = Card.fetchRequest()
-            request.predicate = NSPredicate(format: "id = %@", id)
-            request.fetchLimit = 1
-            card = try? CoreDataManager.shared.context.fetch(request).first
-        }
-        return card
-    }
-    func fetchCards() -> [Card]? {
-        var cards: [Card] = []
-        CoreDataManager.shared.context.perform {
-            let request: NSFetchRequest<Card> = Card.fetchRequest()
-            if let items = try? CoreDataManager.shared.context.fetch(request) {
-                for item in items {
-                    cards.append(item)
-                }
-            }
-        }
-        return cards
-    }
-    func deleteCard(with id: String) {
-        CoreDataManager.shared.context.perform {
-            let request: NSFetchRequest<Card> = Card.fetchRequest()
-            request.predicate = NSPredicate(format: "id = %@", id)
-            request.fetchLimit = 1
-            
-            if let item = try? CoreDataManager.shared.context.fetch(request).first {
-                CoreDataManager.shared.context.delete(item)
-            }
-        }
-    }
-    func deleteCards() {
-        CoreDataManager.shared.context.perform {
-            let request: NSFetchRequest<Card> = Card.fetchRequest()
-            if let items = try? CoreDataManager.shared.context.fetch(request) {
-                for item in items {
-                    CoreDataManager.shared.context.delete(item)
-                }
-            }
-        }
-    }
 }
-
 
 extension CreateAccountViewModel {
     func initAccount() {
