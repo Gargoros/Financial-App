@@ -30,8 +30,8 @@ struct HomeSubmenuView: View {
             .foregroundStyle(Color.finPrussianBlue)
             
         }
-        .padding(.horizontal, 15)
         .background(Color.finWhite)
+        .padding(.horizontal, 15)
     }
     private func menuButton(title: LocalizedStringKey, image: ImageResource, action: @escaping () -> Void) -> some View {
         Button(action: action) {

@@ -106,3 +106,13 @@ struct AccountHomeView: View {
         .environmentObject(CreateCardViewModel())
     
 }
+
+#Preview("Credit Account") {
+    NavigationStack {
+        AccountHomeView()
+            .environmentObject(MockAccountPreviewService.creditAccount)
+            .environmentObject(AccountHomeViewModel())
+            .environmentObject(CreateCardViewModel())
+    }
+    .environment(\.locale, Locale(identifier: "ru"))
+}

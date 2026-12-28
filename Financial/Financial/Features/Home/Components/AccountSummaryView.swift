@@ -103,7 +103,7 @@ private extension AccountSummaryView {
             }
         }
     }
-    private func summaryRow(title: LocalizedStringKey, value: String) -> some View {
+    private func summaryRow(title: LocalizedStringKey, value: LocalizedStringKey) -> some View {
         HStack {
             Text(title)
                 .customFont(.custom(.bold, 14))
