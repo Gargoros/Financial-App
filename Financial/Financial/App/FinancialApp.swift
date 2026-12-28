@@ -11,6 +11,7 @@ import SwiftUI
 struct FinancialApp: App {
     
     @StateObject private var accounts = CreateAccountViewModel()
+    @StateObject private var accountHome = AccountHomeViewModel()
     @StateObject private var accountsList = AccountListViewModel()
     @StateObject private var createCard = CreateCardViewModel()
     
@@ -21,6 +22,7 @@ struct FinancialApp: App {
             ContentView()
                 .environmentObject(accounts)
                 .environmentObject(accountsList)
+                .environmentObject(accountHome)
                 .environmentObject(createCard)
                 .environment(\.managedObjectContext, manager.context)
         }

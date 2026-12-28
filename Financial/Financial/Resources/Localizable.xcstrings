@@ -131,6 +131,16 @@
         }
       }
     },
+    "Are you sure you want to delete this card?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы уверены, что хотите удалить эту карту?"
+          }
+        }
+      }
+    },
     "Aug 26" : {
       "localizations" : {
         "ru" : {
@@ -317,6 +327,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удаление счёта"
+          }
+        }
+      }
+    },
+    "Delete card" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить карту"
           }
         }
       }
@@ -547,6 +567,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось удалить счёт"
+          }
+        }
+      }
+    },
+    "Unable to delete card" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось удалить карту"
           }
         }
       }

@@ -10,6 +10,11 @@ import SwiftUI
 struct AccountHomeView: View {
     
     @EnvironmentObject var account: Account
+    @EnvironmentObject var accountHome: AccountHomeViewModel
+    
+    @State private var showDeleteAlert = false
+    @State private var showError = false
+    @State private var errorMessage = ""
     
     var body: some View {
         ZStack {
@@ -34,12 +39,52 @@ struct AccountHomeView: View {
                 }
             }
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                if account.hasCard {
+                    Menu {
+                        Button(role: .destructive) {
+                            showDeleteAlert = true
+                        } label: {
+                            Label("Delete card", systemImage: "trash")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                    }
+                }
+            }
+        }
+        .alert("Delete card", isPresented: $showDeleteAlert) {
+            Button("Cancel", role: .cancel) {}
+
+            Button("Delete", role: .destructive) {
+                deleteCard()
+            }
+        } message: {
+            Text("Are you sure you want to delete this card?")
+        }
+        .alert("Unable to delete card", isPresented: $showError) {
+            Button("Ok", role: .cancel) {}
+        } message: {
+            Text(errorMessage)
+        }
+    }
+    private func deleteCard() {
+        Task {
+            do {
+                try await accountHome.deleteCard(for: account)
+            } catch {
+                errorMessage = error.localizedDescription
+                showError = true
+            }
+        }
     }
 }
 
 #Preview("Account with card") {
     AccountHomeView()
         .environmentObject(MockAccountPreviewService.creditAccount)
+        .environmentObject(AccountHomeViewModel())
 
 }
 #Preview("Account without card") {
