@@ -36,7 +36,6 @@ struct AccountTypeView: View {
                 }
                 .buttonStyle(PlainButtonStyle())
             }
-            Spacer()
         }
     }
 }

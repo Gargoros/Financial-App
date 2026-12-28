@@ -24,6 +24,8 @@ struct CreateAccountView: View {
                     main
                 }
             }
+            .padding(.top)
+            .padding(.horizontal)
         }
         .onAppear {
             model.initAccount()
@@ -60,33 +62,6 @@ private extension CreateAccountView {
         }
         .padding(.bottom, 20)
     }
-    var createAccountBtn: some View {
-        Button {
-            onCreateTapped()
-        } label: {
-            ZStack {
-                Group {
-                    if model.isSaving {
-                        ProgressView()
-                            .tint(Color.finWhite)
-                    } else {
-                        Text("CREATE ACCOUNT")
-                            .customFont(.custom(.bold, 22))
-                    }
-                }
-                .frame(width: 294, height: 34)
-                .background(Color.finPrussianBlue)
-                .cornerRadius(4)
-                .foregroundStyle(Color.white)
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(lineWidth: 2)
-                    .foregroundStyle(Color.finPrussianBlue)
-                    .frame(width: 300, height: 40)
-            }
-        }
-        .padding(.top, 50)
-        .padding(.bottom, 20)
-    }
     var accountSelector: some View {
         VStack {
             VStack(alignment: .leading, spacing: 3) {
@@ -98,10 +73,11 @@ private extension CreateAccountView {
             .padding(.top, 15)
             HStack(alignment: .center) {
                 AccountTypeView()
-                CurrencyPickerView(selectedCurrency: $model.selectedCurrency)
                 Spacer()
+                CurrencyPickerView(selectedCurrency: $model.selectedCurrency)
             }
-            .padding(.leading, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 10)
         }
     }
     
@@ -128,10 +104,10 @@ private extension CreateAccountView {
                 Spacer()
             }
             .padding(.top, 10)
-            createAccountBtn
+            FinPrimaryButton(title: "CREATE ACCOUNT", isLoading: model.isSaving) { onCreateTapped() }
                 .disabled(!model.canSave)
-                .opacity(model.canSave ? 1.0 : 0.5)
-                .animation(.easeInOut(duration: 0.3), value: model.canSave)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 30)
         }
         
     }
@@ -140,4 +116,5 @@ private extension CreateAccountView {
 #Preview {
     CreateAccountView()
         .environmentObject(CreateAccountViewModel())
+        .dynamicTypeSize(.large)
 }

@@ -42,8 +42,10 @@ struct CreateCardView: View {
                         uiColors: CardConfiguration.uiColors,
                         selectedCardColorType: $createCard.selectedCardColorType)
                     
-                    createCardButton
+                    FinPrimaryButton(title: "CREATE CARD", isLoading: createCard.isSaving) { onCreateTapped() }
+                        .padding(.vertical, 30)
                 }
+                .padding(.horizontal, 20)
             }
         }
         .onAppear {
@@ -80,30 +82,6 @@ private extension CreateCardView {
                 .customFont(.custom(.demibold, 16))
         }
         .padding(.bottom, 20)
-    }
-    var createCardButton: some View {
-        Button {
-            onCreateTapped()
-        } label: {
-            Group {
-                if createCard.isSaving {
-                    ProgressView()
-                        .tint(Color.finWhite)
-                } else {
-                    Text("CREATE CARD")
-                        .customFont(.custom(.bold, 22))
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(minHeight: 44)
-            .background(Color.finPrussianBlue)
-            .foregroundStyle(Color.finWhite)
-            .clipShape(RoundedRectangle(cornerRadius: 6))
-        }
-        .disabled(createCard.isSaving)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 30)
-        
     }
 }
 

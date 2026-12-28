@@ -10,8 +10,8 @@ import SwiftUI
 struct AccountFormView: View {
     
     @EnvironmentObject var model: CreateAccountViewModel
-    @ScaledMetric private var debitFormHeight: CGFloat = 120
-    @ScaledMetric private var creditFormHeight: CGFloat = 170
+    @ScaledMetric private var debitFormHeight: CGFloat = 110
+    @ScaledMetric private var creditFormHeight: CGFloat = 160
         
     var body: some View {
         List {
@@ -63,5 +63,5 @@ struct AccountFormView: View {
     }
     .padding()
     .environment(\.locale, Locale(identifier: "ru"))
-    .dynamicTypeSize(.xxLarge)
+    .dynamicTypeSize(.accessibility1)
 }
