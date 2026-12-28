@@ -12,7 +12,7 @@ struct CardLayout {
     let width: CGFloat
     static let baseWidth: CGFloat = 301
     static let baseHeight: CGFloat = 180
-    
+    static let maxWidth: CGFloat = 450
     static var aspectRatio: CGFloat {
         baseWidth / baseHeight
     }

@@ -23,39 +23,44 @@ struct AccountListView: View {
     
     var body: some View {
         NavigationStack{
-            VStack(alignment: .leading) {
-                List {
-                    ForEach(accounts) { account in
-                        HStack {
-                            Spacer()
-                            if account.hasCard {
-                                NavigationLink {
-                                    AccountHomeView()
-                                        .environmentObject(account)
-                                } label: {
-                                    CardView(account: account)
-                                }
-                                .buttonStyle(PlainButtonStyle())
-                            } else {
-                                EmptyCardView() {
-                                    accountToCreateCard = account
-                                }
-                            }
-                            Spacer()
-                        }
-                        .padding()
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) {
-                                accountToDelete = account
-                                showDeleteAlert = true
+            List {
+                ForEach(accounts) { account in
+                    Group {
+                        if account.hasCard {
+                            NavigationLink {
+                                AccountHomeView()
+                                    .environmentObject(account)
                             } label: {
-                                Label("Delete", systemImage: "trash")
+                                CardView(account: account)
+                                    .frame(maxWidth: CardLayout.maxWidth)
+                                    .frame(maxWidth: .infinity)
                             }
+                            .buttonStyle(.plain)
+                        } else {
+                            EmptyCardView() {
+                                accountToCreateCard = account
+                            }
+                            .frame(maxWidth: CardLayout.maxWidth)
+                            .frame(maxWidth: .infinity)
                         }
-
                     }
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) {
+                            accountToDelete = account
+                            showDeleteAlert = true
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                    }
+                    
                 }
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Color.finWhite)
             .navigationTitle("Accounts")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -64,7 +69,7 @@ struct AccountListView: View {
                     } label: {
                         Image(systemName: "plus")
                     }
-
+                    
                 }
             }
             .sheet(isPresented: $showCreateAccount) {
@@ -111,9 +116,10 @@ struct AccountListView: View {
     @Previewable @FetchRequest(
         fetchRequest: Account.accountFetchRequest
     ) var accounts: FetchedResults<Account>
-
+    
     AccountListView(accounts: accounts)
         .environmentObject(CreateAccountViewModel())
         .environmentObject(AccountListViewModel())
         .environmentObject(CreateCardViewModel())
+        .environmentObject(AccountHomeViewModel())
 }
