@@ -22,7 +22,8 @@ struct CreateCardView: View {
             
             ScrollView {
                 VStack {
-                    header
+                    FinHeaderView(title: "CREATE A CARD", subtitle: "Add a new card")
+                        .padding(.bottom, 20)
                     CreditCardTypeMenuView(
                         logos: CardConfiguration.selectorLogos,
                         selectedCardType: $createCard.selectedCardType)
@@ -67,21 +68,6 @@ struct CreateCardView: View {
                 showError = true
             }
         }
-    }
-}
-
-private extension CreateCardView {
-    var header: some View {
-        VStack(spacing: -8) {
-            Text("CREATE A CARD")
-                .foregroundStyle(Color.finPrussianBlue)
-                .customFont(.custom(.bold, 24))
-            
-            Text("Add a new card")
-                .foregroundStyle(Color.finDustyGray)
-                .customFont(.custom(.demibold, 16))
-        }
-        .padding(.bottom, 20)
     }
 }
 

@@ -19,7 +19,8 @@ struct CreateAccountView: View {
             Color.finWhite
                 .ignoresSafeArea()
             VStack {
-                header
+                FinHeaderView(title: "CREATE AN ACCOUNT", subtitle: "Add a new account")
+                    .padding(.bottom, 20)
                 ScrollView {
                     main
                 }
@@ -50,18 +51,6 @@ struct CreateAccountView: View {
 }
 
 private extension CreateAccountView {
-    var header: some View {
-        VStack(spacing: -8) {
-            Text("CREATE AN ACCOUNT")
-                .foregroundStyle(Color.finPrussianBlue)
-                .customFont(.custom(.bold, 24))
-            
-            Text("Add a new account")
-                .foregroundStyle(Color.finDustyGray)
-                .customFont(.custom(.demibold, 16))
-        }
-        .padding(.bottom, 20)
-    }
     var accountSelector: some View {
         VStack {
             VStack(alignment: .leading, spacing: 3) {
