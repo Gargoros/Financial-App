@@ -39,6 +39,7 @@ final class CreateAccountViewModel: ObservableObject {
     @Published var cvv = ""
     @Published var expDate = Date()
     @Published var creditLimit: Decimal = .zero
+    @Published private(set) var debitBalance: Decimal = .zero
     @Published var selectedCurrency: Currency = .usd {
         didSet {
             guard oldValue != selectedCurrency else { return }
@@ -57,8 +58,10 @@ final class CreateAccountViewModel: ObservableObject {
     var selectedCardColor: UIColor  {
         CardConfiguration.uiColors[selectedCardColorType]
     }
+    private var balance: Decimal {
+        isCreditCard ? creditLimit : debitBalance
+    }
     var displayBalance: String {
-        let balance = isCreditCard ? creditLimit : 0
         return balance.formatted(.currency(code: selectedCurrency.rawValue))
     }
     var maskedCardNumber: String {
@@ -139,8 +142,7 @@ final class CreateAccountViewModel: ObservableObject {
             let currentAccount = Account(context: context)
             let accountNo = UUID().uuidString.suffix(6)
             let currentCard = self.cardService.createCard(from: data, in: context)
-            let balance = self.isCreditCard ? self.creditLimit : Decimal(self.createRandomBalance())
-            currentAccount.balanceDecimal = NSDecimalNumber(decimal: balance)
+            currentAccount.balanceDecimal = NSDecimalNumber(decimal: self.balance)
             currentAccount.acctNumber = String(accountNo)
             currentAccount.firstName = self.firstName
             currentAccount.lastName = self.lastName
@@ -162,12 +164,13 @@ final class CreateAccountViewModel: ObservableObject {
 extension CreateAccountViewModel {
     func initAccount() {
         clear()
+        debitBalance = createRandomBalance()
         expDate = cardGenerator.generateExpirationDate(years: 2)
         ccNumber = cardGenerator.generateCardNumber()
         cvv = cardGenerator.generateCVV()
     }
-    func createRandomBalance() -> Int {
-        return randomNumberWith(digits: 5)
+    private func createRandomBalance() -> Decimal {
+        return Decimal(Int.random(in: 10_000...99_999))
     }
     func unformatCreditLimit() {
         guard creditLimit > 0 else {
@@ -188,6 +191,7 @@ extension CreateAccountViewModel {
         selectedCardType = 0
         selectedCardColorType = 0
         selectedCurrency = .usd
+        debitBalance = .zero
         clearCreditLimit()
     }
     func formatCreditLimit() {
