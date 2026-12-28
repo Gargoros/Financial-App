@@ -44,8 +44,24 @@ struct AccountFormView: View {
     }
 }
 
+#Preview("Account Form") {
+    @Previewable @StateObject var model = CreateAccountViewModel()
 
-#Preview {
-    AccountFormView()
-        .environmentObject(CreateAccountViewModel())
+    VStack(spacing: 20) {
+        Picker("Account Type", selection: $model.selectedAccountType) {
+            ForEach(CardConfiguration.accountTypes.indices, id: \.self) { index in
+                Text(CardConfiguration.accountTypes[index].localizedTitle)
+                    .tag(index)
+            }
+        }
+        .pickerStyle(.segmented)
+
+        AccountFormView()
+            .environmentObject(model)
+
+        Spacer()
+    }
+    .padding()
+    .environment(\.locale, Locale(identifier: "ru"))
+    .dynamicTypeSize(.xxLarge)
 }

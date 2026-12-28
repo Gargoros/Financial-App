@@ -39,7 +39,12 @@ final class CreateAccountViewModel: ObservableObject {
     @Published var cvv = ""
     @Published var expDate = Date()
     @Published var creditLimit: Decimal = .zero
-    @Published var selectedCurrency: Currency = .usd
+    @Published var selectedCurrency: Currency = .usd {
+        didSet {
+            guard oldValue != selectedCurrency else { return }
+            handleCurrencyChange()
+        }
+    }
     @Published private(set) var isSaving = false
     
     var displayExpDate: String {
@@ -99,7 +104,7 @@ final class CreateAccountViewModel: ObservableObject {
         guard !limit.isEmpty else { return }
         limit = creditLimit.formatted(.currency(code: selectedCurrency.rawValue))
     }
-    func handleCurrencyChange() {
+    private func handleCurrencyChange() {
         guard !limit.isEmpty else { return }
         let value = NSDecimalNumber(decimal: creditLimit).stringValue
         guard isValidCreditLimit(value) else {

@@ -40,7 +40,6 @@ struct CardLimitView: View {
                 }
                 .onChange(of: model.selectedCurrency) { _, _ in
                     isFocused = false
-                    model.handleCurrencyChange()
                 }
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
