@@ -13,6 +13,7 @@ struct AccountHomeView: View {
     @EnvironmentObject var accountHome: AccountHomeViewModel
     
     @State private var showDeleteAlert = false
+    @State private var accountToCreateCard: Account?
     @State private var showError = false
     @State private var errorMessage = ""
     
@@ -28,16 +29,19 @@ struct AccountHomeView: View {
                         CardView(account: account)
                     } else {
                         EmptyCardView() {
-                            print("Create new card")
+                            accountToCreateCard = account
                         }
                     }
-                    
                     Divider()
                     HomeSubmenuView()
                     AccountSummaryView()
                     
                 }
             }
+        }
+        .sheet(item: $accountToCreateCard) { account in
+            CreateCardView()
+                .environmentObject(account)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -85,10 +89,13 @@ struct AccountHomeView: View {
     AccountHomeView()
         .environmentObject(MockAccountPreviewService.creditAccount)
         .environmentObject(AccountHomeViewModel())
+        .environmentObject(CreateCardViewModel())
 
 }
 #Preview("Account without card") {
     AccountHomeView()
         .environmentObject(MockAccountPreviewService.accountWithoutCard)
+        .environmentObject(AccountHomeViewModel())
+        .environmentObject(CreateCardViewModel())
 
 }

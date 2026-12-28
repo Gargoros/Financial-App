@@ -15,6 +15,7 @@ struct AccountListView: View {
     let accounts: FetchedResults<Account>
     @State private var showCreateAccount = false
     @State private var accountToDelete: Account?
+    @State private var accountToCreateCard: Account?
     @State private var showDeleteAlert = false
     @State private var showError = false
     @State private var errorMessage = ""
@@ -37,7 +38,7 @@ struct AccountListView: View {
                                 .buttonStyle(PlainButtonStyle())
                             } else {
                                 EmptyCardView() {
-                                    print("Create card for \(account.maskedAccountNumber)")
+                                    accountToCreateCard = account
                                 }
                             }
                             Spacer()
@@ -68,6 +69,10 @@ struct AccountListView: View {
             }
             .sheet(isPresented: $showCreateAccount) {
                 CreateAccountView()
+            }
+            .sheet(item: $accountToCreateCard) { account in
+                CreateCardView()
+                    .environmentObject(account)
             }
             .alert("Delete account", isPresented: $showDeleteAlert) {
                 Button("Cancel", role: .cancel) {
@@ -110,4 +115,5 @@ struct AccountListView: View {
     AccountListView(accounts: accounts)
         .environmentObject(CreateAccountViewModel())
         .environmentObject(AccountListViewModel())
+        .environmentObject(CreateCardViewModel())
 }

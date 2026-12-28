@@ -241,6 +241,16 @@
         }
       }
     },
+    "CREATE CARD" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "СОЗДАТЬ КАРТУ"
+          }
+        }
+      }
+    },
     "Credit Card" : {
       "localizations" : {
         "ru" : {
@@ -557,6 +567,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось открыть счёт"
+          }
+        }
+      }
+    },
+    "Unable to create card" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось создать карту"
           }
         }
       }

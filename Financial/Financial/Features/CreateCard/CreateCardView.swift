@@ -23,7 +23,6 @@ struct CreateCardView: View {
             ScrollView {
                 VStack {
                     header
-                    
                     CreditCardTypeMenuView(
                         logos: CardConfiguration.selectorLogos,
                         selectedCardType: $createCard.selectedCardType)
@@ -42,11 +41,29 @@ struct CreateCardView: View {
                     ColorButtonMenu(
                         uiColors: CardConfiguration.uiColors,
                         selectedCardColorType: $createCard.selectedCardColorType)
+                    
+                    createCardButton
                 }
             }
         }
         .onAppear {
             createCard.generateCard()
+        }
+        .alert("Unable to create card", isPresented: $showError){
+            Button("Ok", role: .cancel) {}
+        } message: {
+            Text(errorMessage)
+        }
+    }
+    private func onCreateTapped() {
+        Task {
+            do {
+                try await createCard.createCard(for: account)
+                dismiss()
+            } catch {
+                errorMessage = error.localizedDescription
+                showError = true
+            }
         }
     }
 }
@@ -63,6 +80,30 @@ private extension CreateCardView {
                 .customFont(.custom(.demibold, 16))
         }
         .padding(.bottom, 20)
+    }
+    var createCardButton: some View {
+        Button {
+            onCreateTapped()
+        } label: {
+            Group {
+                if createCard.isSaving {
+                    ProgressView()
+                        .tint(Color.finWhite)
+                } else {
+                    Text("CREATE CARD")
+                        .customFont(.custom(.bold, 22))
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: 44)
+            .background(Color.finPrussianBlue)
+            .foregroundStyle(Color.finWhite)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+        }
+        .disabled(createCard.isSaving)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 30)
+        
     }
 }
 
