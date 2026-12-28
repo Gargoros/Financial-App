@@ -17,7 +17,6 @@ struct CreditCardTypeMenuView: View {
                 Text("SELECT A CARD TYPE")
                     .customFont(.custom(.bold, 18))
                     .foregroundStyle(Color.finPrussianBlue)
-                    .padding(.leading, 10)
                 Divider()
             }
             .padding(.top, 15)

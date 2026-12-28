@@ -93,7 +93,6 @@ private extension CreateAccountView {
                 Text("SELECT AN ACCOUNT TYPE")
                     .customFont(.custom(.bold, 18))
                     .foregroundStyle(Color.finPrussianBlue)
-                    .padding(.leading, 10)
                 Divider()
             }
             .padding(.top, 15)

@@ -14,13 +14,20 @@ struct AccountFormView: View {
     var body: some View {
         List {
             Section {
-                FirstNameView()
-                LastNameView()
+                FormTextFieldView(
+                    title: "FIRST NAME",
+                    placeholder: "First Name",
+                    text: $model.firstName
+                )
+                FormTextFieldView(
+                    title: "LAST NAME",
+                    placeholder: "Last Name",
+                    text: $model.lastName
+                )
                 if model.isCreditCard {
                     CardLimitView()
                 }
             }
-            .padding(.horizontal)
             .listRowSeparator(.hidden)
             .listRowBackground(Color.finWhite)
             .listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
