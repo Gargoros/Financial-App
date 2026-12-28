@@ -5,7 +5,7 @@
 //  Created by Mikhail Zhachko on 14/12/2026.
 //
 
-import Foundation
+import SwiftUI
 import CoreData
 
 extension Account {
@@ -20,7 +20,7 @@ extension Account {
     public var isCreditCard: Bool {
         type == AccountType.creditcard.rawValue
     }
-    public var balanceTitle: String {
+    public var balanceTitle: LocalizedStringKey {
         guard let type, let accountType = AccountType(rawValue: type) else {
             return AccountType.debit.balanceTitle
         }

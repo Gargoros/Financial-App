@@ -19,12 +19,10 @@ enum AccountType: String {
             "Credit Card"
         }
     }
-    var balanceTitle: String {
+    var balanceTitle: LocalizedStringKey {
         switch self {
-        case .debit:
-            String(localized: "Available Balance")
-        case .creditcard:
-            String(localized: "Credit Limit")
+        case .debit: "Available Balance"
+        case .creditcard: "Credit Limit"
         }
     }
 }

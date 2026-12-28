@@ -11,7 +11,7 @@ struct CardView: View {
     
     let color: Color
     let balance: String
-    let balanceTitle: String
+    let balanceTitle: LocalizedStringKey
     let logo: String
     let cardNumber: String
     let cardHolder: String
