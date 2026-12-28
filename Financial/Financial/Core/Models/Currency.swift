@@ -30,4 +30,10 @@ enum Currency: String, CaseIterable {
     var displayName: String {
         "\(self.rawValue) (\(self.symbol))"
     }
+    var fractionDigits: Int {
+        switch self {
+        case .jpy: return 0
+        default: return 2
+        }
+    }
 }

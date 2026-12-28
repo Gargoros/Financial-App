@@ -70,19 +70,43 @@ final class CreateAccountViewModel: ObservableObject {
         isFormValid && !isSaving
     }
     
-    func updateCreditLimit(from value: String) {
-        guard !value.isEmpty,
-              value.allSatisfy({ $0.isNumber }),
-              let amount = Decimal(string: value),
+    func isValidCreditLimit(_ value: String) -> Bool {
+        guard !value.isEmpty else { return true }
+        let normalizedValue = value.replacingOccurrences(of: ",", with: ".")
+        let components = normalizedValue.components(separatedBy: ".")
+        let fractionCount = components.count == 2 ? components[1].count : 0
+        guard normalizedValue.allSatisfy({ $0.isNumber || $0 == "."}),
+              components.count <= 2,
+              fractionCount <= selectedCurrency.fractionDigits,
+              selectedCurrency.fractionDigits > 0 || components.count == 1,
+              let amount = Decimal(
+                string: normalizedValue,
+                locale: Locale(identifier: "en_US_POSIX")
+              ),
               amount.isFinite else {
-            creditLimit = .zero
-            return
+            return false
         }
-        creditLimit = amount
+        return true
+    }
+    func updateCreditLimit(from value: String) {
+        guard isValidCreditLimit(value) else { return }
+        let normalizedValue = value.replacingOccurrences(of: ",", with: ".")
+
+        limit = value
+        creditLimit = Decimal(string: normalizedValue, locale: Locale(identifier: "en_US_POSIX")) ?? .zero
     }
     func updateCreditLimitCurrency() {
         guard !limit.isEmpty else { return }
         limit = creditLimit.formatted(.currency(code: selectedCurrency.rawValue))
+    }
+    func handleCurrencyChange() {
+        guard !limit.isEmpty else { return }
+        let value = NSDecimalNumber(decimal: creditLimit).stringValue
+        guard isValidCreditLimit(value) else {
+            clearCreditLimit()
+            return
+        }
+        updateCreditLimitCurrency()
     }
     func createAccount() async throws {
         guard !isSaving else {
@@ -160,7 +184,6 @@ extension CreateAccountViewModel {
         clearCreditLimit()
     }
     func formatCreditLimit() {
-        updateCreditLimit(from: limit)
         guard creditLimit > .zero else {
             clearCreditLimit()
             return

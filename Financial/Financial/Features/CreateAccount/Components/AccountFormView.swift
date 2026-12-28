@@ -10,6 +10,8 @@ import SwiftUI
 struct AccountFormView: View {
     
     @EnvironmentObject var model: CreateAccountViewModel
+    @ScaledMetric private var debitFormHeight: CGFloat = 120
+    @ScaledMetric private var creditFormHeight: CGFloat = 170
         
     var body: some View {
         List {
@@ -35,7 +37,7 @@ struct AccountFormView: View {
         .listStyle(GroupedListStyle())
         .scrollContentBackground(.hidden)
         .scrollDisabled(true)
-        .frame(height: model.isCreditCard ? 170 : 120)
+        .frame(height: model.isCreditCard ? creditFormHeight : debitFormHeight)
         .background(Color.finWhite)
         .contentMargins(.vertical, 0, for: .scrollContent)
         

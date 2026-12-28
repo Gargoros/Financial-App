@@ -11,6 +11,17 @@ struct CardLimitView: View {
     @EnvironmentObject var model: CreateAccountViewModel
     @FocusState private var isFocused: Bool
     
+    private var creditLimitBinding: Binding<String> {
+        Binding(
+            get: {
+                model.limit
+            },
+            set: { newValue in
+                model.updateCreditLimit(from: newValue)
+            }
+        )
+    }
+    
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
             
@@ -18,25 +29,19 @@ struct CardLimitView: View {
                 .customFont(.custom(.bold, 14))
                 .foregroundColor(.finPrussianBlue)
             
-            TextField("Credit Limit", text: $model.limit)
+            TextField("Credit Limit", text: creditLimitBinding)
                 .multilineTextAlignment(.trailing)
                 .customFont(.custom(.medium, 14))
-                .keyboardType(.numberPad)
+                .keyboardType(model.selectedCurrency.fractionDigits == 0 ? .numberPad : .decimalPad)
                 .focused($isFocused)
                 .onChange(of: isFocused) { _, newValue in
                     if newValue { model.unformatCreditLimit() }
                     else { model.formatCreditLimit() }
                 }
-                .onChange(of: model.limit, { _, newValue in
-                    if isFocused {
-                        model.updateCreditLimit(from: newValue)
-                    }
-                })
-                .onChange(of: model.selectedCurrency, { _, _ in
-                    if !isFocused {
-                        model.updateCreditLimitCurrency()
-                    }
-                })
+                .onChange(of: model.selectedCurrency) { _, _ in
+                    isFocused = false
+                    model.handleCurrencyChange()
+                }
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
@@ -56,6 +61,7 @@ struct CardLimitView: View {
         }
         .frame(minHeight: 44)
     }
+
 }
 
 #Preview {
