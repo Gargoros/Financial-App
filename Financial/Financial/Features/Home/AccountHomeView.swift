@@ -23,20 +23,27 @@ struct AccountHomeView: View {
                 .ignoresSafeArea()
             
             ScrollView {
-                VStack {
-                    HomeHeaderView(account: _account)
-                    if account.hasCard {
-                        CardView(account: account)
-                    } else {
-                        EmptyCardView() {
-                            accountToCreateCard = account
+                VStack(spacing: 20) {
+                    HomeHeaderView()
+                    Group {
+                        if account.hasCard {
+                            CardView(account: account)
+                        } else {
+                            EmptyCardView() {
+                                accountToCreateCard = account
+                            }
                         }
                     }
+                    .frame(maxWidth: CardLayout.maxWidth)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 16)
                     Divider()
+                        .padding(.horizontal, 16)
                     HomeSubmenuView()
                     AccountSummaryView()
                     
                 }
+                .padding(.bottom, 20)
             }
         }
         .sheet(item: $accountToCreateCard) { account in
@@ -60,7 +67,7 @@ struct AccountHomeView: View {
         }
         .alert("Delete card", isPresented: $showDeleteAlert) {
             Button("Cancel", role: .cancel) {}
-
+            
             Button("Delete", role: .destructive) {
                 deleteCard()
             }
@@ -90,12 +97,12 @@ struct AccountHomeView: View {
         .environmentObject(MockAccountPreviewService.creditAccount)
         .environmentObject(AccountHomeViewModel())
         .environmentObject(CreateCardViewModel())
-
+    
 }
 #Preview("Account without card") {
     AccountHomeView()
         .environmentObject(MockAccountPreviewService.accountWithoutCard)
         .environmentObject(AccountHomeViewModel())
         .environmentObject(CreateCardViewModel())
-
+    
 }

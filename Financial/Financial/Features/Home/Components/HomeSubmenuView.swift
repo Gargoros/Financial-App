@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct HomeSubmenuView: View {
+    
+    private let columns = [GridItem(.adaptive(minimum: 80), spacing: 10)]
     var body: some View {
         VStack(spacing: 0){
             HStack{
@@ -19,59 +21,11 @@ struct HomeSubmenuView: View {
             }
             Divider()
                 .padding(.bottom, 10)
-            HStack {
-                Button {
-                    // action
-                } label: {
-                    VStack{
-                        Image(.iconSend)
-                        Text("ADD NEW")
-                            .customFont(.custom(.demibold, 12))
-                    }
-                    .frame(width: 75, height: 80)
-                    .background(Color.white)
-                    .cornerRadius(10)
-                }
-                Spacer()
-                Button {
-                    // action
-                } label: {
-                    VStack{
-                        Image(.iconSend)
-                        Text("CARDS")
-                            .customFont(.custom(.demibold, 12))
-                    }
-                    .frame(width: 75, height: 80)
-                    .background(Color.white)
-                    .cornerRadius(10)
-                }
-                Spacer()
-                Button {
-                    // action
-                } label: {
-                    VStack{
-                        Image(.iconInvoices)
-                        Text("LOCATIONS")
-                            .customFont(.custom(.demibold, 12))
-                    }
-                    .frame(width: 75, height: 80)
-                    .background(Color.white)
-                    .cornerRadius(10)
-                }
-                Spacer()
-                Button {
-                    // action
-                } label: {
-                    VStack{
-                        Image(.iconBills)
-                        Text("TRANSACTIONS")
-                            .customFont(.custom(.demibold, 12))
-                    }
-                    .frame(width: 75, height: 80)
-                    .background(Color.white)
-                    .cornerRadius(10)
-                }
-
+            LazyVGrid(columns: columns, spacing: 10) {
+                menuButton(title: "ADD NEW", image: .iconSend) {}
+                menuButton(title: "CARDS", image: .iconReceive) {}
+                menuButton(title: "LOCATIONS", image: .iconInvoices) {}
+                menuButton(title: "TRANSACTIONS", image: .iconBills) {}
             }
             .foregroundStyle(Color.finPrussianBlue)
             
@@ -79,8 +33,33 @@ struct HomeSubmenuView: View {
         .padding(.horizontal, 15)
         .background(Color.finWhite)
     }
+    private func menuButton(title: LocalizedStringKey, image: ImageResource, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack {
+                Image(image)
+                Text(title)
+                    .customFont(.custom(.demibold, 12))
+            }
+            .frame(maxWidth: .infinity, minHeight: 80)
+            .background(Color.finWhite)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+    }
 }
 
-#Preview(traits: .fixedLayout(width: 600, height: 140)) {
-    HomeSubmenuView()
+#Preview("Submenu stress test") {
+    ScrollView {
+        VStack(spacing: 30) {
+            ForEach([260, 301, 350, 400], id: \.self) { width in
+                VStack {
+                    Text("Width: \(width)")
+
+                    HomeSubmenuView()
+                        .frame(width: CGFloat(width))
+                }
+            }
+        }
+    }
+    .environment(\.locale, Locale(identifier: "ru"))
+    .dynamicTypeSize(.accessibility1)
 }

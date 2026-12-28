@@ -10,107 +10,73 @@ import SwiftUI
 struct AccountSummaryView: View {
     
     @EnvironmentObject var account: Account
+    @ScaledMetric(relativeTo: .body)
+    private var summaryListHeight: CGFloat = 150
     
     var body: some View {
-        VStack {
+        Group {
             if account.isCreditCard {
                 creditCard
             } else {
                 debitCard
             }
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 16)
     }
 }
 
 private extension AccountSummaryView {
     var creditCard: some View {
         VStack {
-            VStack {
-                VStack(spacing: 0) {
-                    HStack {
-                        Text("ACCOUNT")
-                            .customFont(.custom(.bold, 20))
-                            .foregroundStyle(Color.finPrussianBlue)
-                        Spacer()
-                        Text(account.maskedAccountNumber)
-                            .customFont(.custom(.medium, 15))
-                            .foregroundStyle(Color.gray)
-                    }
-                    Divider()
-                }
+            VStack(spacing: 0) {
                 HStack {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("Credit Utilized")
-                            .customFont(.custom(.medium, 12))
-                            .foregroundStyle(Color.gray)
-                        Text("$999,999")
-                            .customFont(.custom(.bold, 20))
-                            .foregroundStyle(Color.finPrussianBlue)
-                    }
+                    Text("ACCOUNT")
+                        .customFont(.custom(.bold, 20))
+                        .foregroundStyle(Color.finPrussianBlue)
                     Spacer()
-                    VStack(alignment: .trailing, spacing: 0) {
-                        Text("Available Credit Limit")
-                            .customFont(.custom(.medium, 12))
-                            .foregroundStyle(Color.gray)
-                        Text("$999,999")
-                            .customFont(.custom(.bold, 20))
-                            .foregroundStyle(Color.finPrussianBlue)
-                    }
+                    Text(account.maskedAccountNumber)
+                        .customFont(.custom(.medium, 15))
+                        .foregroundStyle(Color.gray)
                 }
-                .padding(.top, 10)
-                ZStack(alignment: .leading) {
-                    Rectangle()
-                        .fill(Color.finMediumGray)
-                        .cornerRadius(4.5)
-                        .frame(minWidth: 0, maxWidth: .infinity)
-                        .frame(height: 10)
-                    Rectangle()
-                        .fill(Color.finPrussianBlue)
-                        .cornerRadius(4.5)
-                        .frame(width: 120, height: 10)
-                }
-                .padding(.bottom)
+                Divider()
             }
-            .padding(.horizontal, 10)
-            
+
+            HStack {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Credit Utilized")
+                        .customFont(.custom(.medium, 12))
+                        .foregroundStyle(Color.gray)
+                    Text("$999,999")
+                        .customFont(.custom(.bold, 20))
+                        .foregroundStyle(Color.finPrussianBlue)
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text("Available Credit Limit")
+                        .customFont(.custom(.medium, 12))
+                        .foregroundStyle(Color.gray)
+                    Text("$999,999")
+                        .customFont(.custom(.bold, 20))
+                        .foregroundStyle(Color.finPrussianBlue)
+                }
+            }
+            .padding(.top, 10)
+
+            ProgressView(value: 0.4)
+                .tint(Color.finPrussianBlue)
+                .scaleEffect(x: 1, y: 2)
+                .padding(.bottom)
+
             Divider()
-            
+
             List {
-                HStack {
-                    Text("Last Bill Amount")
-                        .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.finPrussianBlue)
-                    Spacer()
-                    Text("$ 2300")
-                        .customFont(.custom(.medium, 14))
-                        .foregroundStyle(Color.gray)
-                }
-                .listRowBackground(Color.finWhite)
-                HStack {
-                    Text("Payment Due Date")
-                        .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.finPrussianBlue)
-                    Spacer()
-                    Text("Feb 28, 2020")
-                        .customFont(.custom(.medium, 14))
-                        .foregroundStyle(Color.gray)
-                }
-                .listRowBackground(Color.finWhite)
-                HStack {
-                    Text("Min. Amount Due Date")
-                        .customFont(.custom(.bold, 14))
-                        .foregroundStyle(Color.finPrussianBlue)
-                    Spacer()
-                    Text("$ 130")
-                        .customFont(.custom(.medium, 14))
-                        .foregroundStyle(Color.gray)
-                }
-                .listRowBackground(Color.finWhite)
+                summaryRow(title: "Last Bill Amount", value: "$ 2300")
+                summaryRow(title: "Payment Due Date", value: "Feb 28, 2020")
+                summaryRow(title: "Min. Amount Due Date", value: "$ 130")
             }
             .contentMargins(.top, 0)
             .background(Color.clear)
-            .frame(height: 150)
+            .frame(height: summaryListHeight)
             .listSectionSpacing(10)
             .scrollContentBackground(.hidden)
         }
@@ -135,9 +101,19 @@ private extension AccountSummaryView {
                     TransactionItemView()
                 }
             }
-            .padding(.horizontal, 10)
         }
-        .padding(.horizontal, 10)
+    }
+    private func summaryRow(title: LocalizedStringKey, value: String) -> some View {
+        HStack {
+            Text(title)
+                .customFont(.custom(.bold, 14))
+                .foregroundStyle(Color.finPrussianBlue)
+            Spacer()
+            Text(value)
+                .customFont(.custom(.medium, 14))
+                .foregroundStyle(Color.gray)
+        }
+        .listRowBackground(Color.finWhite)
     }
 }
 
