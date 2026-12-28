@@ -56,6 +56,7 @@ struct MockAccountPreviewService {
         card.dateCreated = Date()
         card.expirationDate = Date()
         card.logo = "visa-logo"
+        card.number = "1234567890123456"
         
         return card
     }()
@@ -66,7 +67,8 @@ struct MockAccountPreviewService {
         card.cvv = "324"
         card.dateCreated = Date()
         card.expirationDate = Date()
-        card.logo = "amex-logo"
+        card.logo = "am-logo"
+        card.number = "123456789012345"
         
         return card
     }()
