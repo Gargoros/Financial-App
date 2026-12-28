@@ -46,6 +46,7 @@ final class CreateAccountViewModel: ObservableObject {
         }
     }
     @Published private(set) var isSaving = false
+    private static let maxIntegerDigits = 9
     
     var displayExpDate: String {
         expDate.cardExpiration
@@ -75,13 +76,16 @@ final class CreateAccountViewModel: ObservableObject {
         isFormValid && !isSaving
     }
     
-    func isValidCreditLimit(_ value: String) -> Bool {
-        guard !value.isEmpty else { return true }
+    private func parseCreditLimit(_ value: String) -> Decimal? {
+        guard !value.isEmpty else { return .zero }
         let normalizedValue = value.replacingOccurrences(of: ",", with: ".")
         let components = normalizedValue.components(separatedBy: ".")
+        let integerCount = components[0].count
         let fractionCount = components.count == 2 ? components[1].count : 0
-        guard normalizedValue.allSatisfy({ $0.isNumber || $0 == "."}),
+        guard normalizedValue.allSatisfy({ "0123456789.".contains($0) }),
               components.count <= 2,
+              integerCount > 0,
+              integerCount <= Self.maxIntegerDigits,
               fractionCount <= selectedCurrency.fractionDigits,
               selectedCurrency.fractionDigits > 0 || components.count == 1,
               let amount = Decimal(
@@ -89,16 +93,14 @@ final class CreateAccountViewModel: ObservableObject {
                 locale: Locale(identifier: "en_US_POSIX")
               ),
               amount.isFinite else {
-            return false
+            return nil
         }
-        return true
+        return amount
     }
     func updateCreditLimit(from value: String) {
-        guard isValidCreditLimit(value) else { return }
-        let normalizedValue = value.replacingOccurrences(of: ",", with: ".")
-
+        guard let amount = parseCreditLimit(value) else { return }
         limit = value
-        creditLimit = Decimal(string: normalizedValue, locale: Locale(identifier: "en_US_POSIX")) ?? .zero
+        creditLimit = amount
     }
     func updateCreditLimitCurrency() {
         guard !limit.isEmpty else { return }
@@ -107,7 +109,7 @@ final class CreateAccountViewModel: ObservableObject {
     private func handleCurrencyChange() {
         guard !limit.isEmpty else { return }
         let value = NSDecimalNumber(decimal: creditLimit).stringValue
-        guard isValidCreditLimit(value) else {
+        guard parseCreditLimit(value) != nil else {
             clearCreditLimit()
             return
         }
